@@ -18,6 +18,10 @@
 				:active="p.id === page"
 				:href="p.id === page ? undefined : p.href"
 				@click="onPage(p)"></v-list-item>
+			<!-- 外部リンク（note の Tips 記事）。新しいタブで開く -->
+			<v-list-item prepend-icon="mdi-lightbulb-on-outline" title="Tips(note)"
+				href="https://note.com/deduct1ve_test/n/nb54d193e0a01" target="_blank" rel="noopener"
+				@click="onMenu(() => {})"></v-list-item>
 			<v-divider class="my-2"></v-divider>
 			<v-list-item prepend-icon="mdi-tray-arrow-down" title="インポート" @click="onMenu(openImportDialog)"></v-list-item>
 			<v-list-item prepend-icon="mdi-tray-arrow-up" title="エクスポート" @click="onMenu(onExport)"></v-list-item>
