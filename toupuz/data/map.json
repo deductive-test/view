@@ -34,5 +34,11 @@
 	"03-29":{"name":"怖いカニ","drop":["item012","item018","item022","item026","item028"]},
 	"03-31":{"name":"謎の光・強","drop":["item004","item029"]},
 	"03-33":{"name":"メカのカメ Mk-II","drop":["item017","item022","item025","item027"]},
-	"03-35":{"name":"乙姫","drop":["item012","item022","item031","item033"]}
+	"03-35":{"name":"乙姫","drop":["item012","item022","item031","item033"]},
+	"04-02":{"name":"囲炉裏？","drop":["item004","item007","item013","item014","item017","item035"]},
+	"04-04":{"name":"寒がる鳥","drop":["item005","item007","item008","item014"]},
+	"04-06":{"name":"寒がるシカ","drop":["item003","item010","item012","item036"]},
+	"04-10":{"name":"おしゃれ地蔵","drop":["item004","item020","item031","item033","item037"]},
+	"04-13":{"name":"地味すぎ枯れ木","drop":["item003","item007","item013","item028","item040","item041"]},
+	"04-16":{"name":"走り回るゴロツキ","drop":["item008","item014","item038"]}
 }

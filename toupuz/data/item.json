@@ -3,9 +3,11 @@
 	,{"id":"crft014","text":"花の蜜"}
 	,{"id":"item002","text":"水"}
 	,{"id":"item003","text":"葉っぱ"}
+	,{"id":"item035","text":"きのこ"}
 	,{"id":"item004","text":"火打ち石"}
 	,{"id":"item005","text":"桃"}
 	,{"id":"item006","text":"鬼のツノ"}
+	,{"id":"item036","text":"獣の爪"}
 	,{"id":"item007","text":"木の枝"}
 	,{"id":"item008","text":"卵"}
 	,{"id":"crft018","text":"あんぱん"}
@@ -21,6 +23,7 @@
 	,{"id":"item017","text":"鉄"}
 	,{"id":"item018","text":"昆布"}
 	,{"id":"item019","text":"ふさふさの毛"}
+	,{"id":"item038","text":"大根"}
 	,{"id":"item020","text":"大豆"}
 	,{"id":"item021","text":"麦"}
 	,{"id":"item022","text":"塩"}
@@ -38,7 +41,11 @@
 	,{"id":"item029","text":"ろうそく"}
 	,{"id":"item034","text":"手旗"}
 	,{"id":"item030","text":"天ぷら"}
+	,{"id":"item039","text":"椿"}
+	,{"id":"item040","text":"丈夫な木材"}
+	,{"id":"item041","text":"雪玉"}
 	,{"id":"item031","text":"羽衣"}
+	,{"id":"item037","text":"豪華な布"}
 	,{"id":"crft006","text":"とんかち"}
 	,{"id":"crft001","text":"すごろく"}
 	,{"id":"crft010","text":"囲碁"}
