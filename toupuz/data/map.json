@@ -44,5 +44,9 @@
 	"04-18":{"name":"走り回る僧侶","drop":["item002","item020","item021","item024","item031","item032"]},
 	"04-21":{"name":"走り回る野菜","drop":["item008","item016","item021","item035","item038"]},
 	"04-23":{"name":"雪だるま","drop":["item007","item017","item028","item041"]},
-	"04-26":{"name":"冬のどろどろ灯籠","drop":["item004","item007","item015","item025","item029"]}
+	"04-26":{"name":"冬のどろどろ灯籠","drop":["item004","item007","item015","item025","item029"]},
+	"04-28":{"name":"赤好きの枯れ木","drop":["item005","item007","item013","item029","item039"]},
+	"04-32":{"name":"地蔵リターンズ","drop":["item020","item028","item029","item032","item037"]},
+	"04-34":{"name":"カチコチ桃の木","drop":["item002","item005","item008"]},
+	"04-36":{"name":"カチコチ雪だるま","drop":["item001","item003","item017","item022","item041"]}
 }
