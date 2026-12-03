@@ -45,7 +45,7 @@ const TouPuz = (() => {
 	const RELEASE_NOTES = Object.freeze([
 		{
 			title: '2026/12/02(水) ver 1.3.2',
-			body: '・4面マップ追加開始(4-16まで)'
+			body: '・4面マップ追加開始(順次追加)'
 				+ '\n・レシピ追加：京極正宗10→20/20→30'
 		},
 		{
