@@ -27,6 +27,7 @@
 	,{"id":"item020","text":"大豆"}
 	,{"id":"item021","text":"麦"}
 	,{"id":"item022","text":"塩"}
+	,{"id":"item041","text":"雪玉"}
 	,{"id":"item023","text":"真珠貝"}
 	,{"id":"item024","text":"サイコロ"}
 	,{"id":"item025","text":"油"}
@@ -43,7 +44,6 @@
 	,{"id":"item030","text":"天ぷら"}
 	,{"id":"item039","text":"椿"}
 	,{"id":"item040","text":"丈夫な木材"}
-	,{"id":"item041","text":"雪玉"}
 	,{"id":"item031","text":"羽衣"}
 	,{"id":"item037","text":"豪華な布"}
 	,{"id":"crft006","text":"とんかち"}

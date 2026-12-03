@@ -40,5 +40,6 @@
 	"04-06":{"name":"寒がるシカ","drop":["item003","item010","item012","item036"]},
 	"04-10":{"name":"おしゃれ地蔵","drop":["item004","item020","item031","item033","item037"]},
 	"04-13":{"name":"地味すぎ枯れ木","drop":["item003","item007","item013","item028","item040","item041"]},
-	"04-16":{"name":"走り回るゴロツキ","drop":["item008","item014","item038"]}
+	"04-16":{"name":"走り回るゴロツキ","drop":["item008","item014","item038"]},
+	"04-18":{"name":"走り回る僧侶","drop":["item002","item020","item021","item024","item031","item032"]}
 }
