@@ -48,5 +48,7 @@
 	"04-28":{"name":"赤好きの枯れ木","drop":["item005","item007","item013","item029","item039"]},
 	"04-32":{"name":"地蔵リターンズ","drop":["item020","item028","item029","item032","item037"]},
 	"04-34":{"name":"カチコチ桃の木","drop":["item002","item005","item008"]},
-	"04-36":{"name":"カチコチ雪だるま","drop":["item001","item003","item017","item022","item041"]}
+	"04-36":{"name":"カチコチ雪だるま","drop":["item001","item003","item017","item022","item041"]},
+	"04-38":{"name":"ハシビロコウ","drop":["item003","item017","item019","item031","item032","item036"]},
+	"04-41":{"name":"7体目の地蔵","drop":["item002","item004","item011","item028","item033","item037"]}
 }
