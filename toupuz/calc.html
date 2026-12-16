@@ -86,6 +86,13 @@
 	.score { font-weight: 700; }
 	.kind-inline { display: none; }
 
+	/* ===== 全マップ一覧（推奨マップカードの「全マップ表示」） ===== */
+	/* 推奨マップ表（.addr-table）とはスマホ幅の列構成が違うので、別クラスにする */
+	.allmap-table td { vertical-align: top; padding-top: 10px !important; padding-bottom: 10px !important; }
+	.allmap-table th { white-space: nowrap; }
+	.allmap-table tr.row-sortie td { background: rgba(var(--v-theme-primary), .14); }
+	.allmap-table .sortie-cell { vertical-align: middle !important; white-space: nowrap; }
+
 	/* ===== スマホ幅 ===== */
 	@media (max-width: 599px) {
 		/* 結果表: 区分列をアイテム名の下に移して4列に収める */
@@ -113,8 +120,30 @@
 		.addr-table tr.row-sortie { background: rgba(var(--v-theme-primary), .14); }
 		.addr-table tr.row-sortie td { background: transparent; }
 		.addr-table .breakdown { white-space: normal; }
+		/* 全マップ一覧: 上段にマップ名＋出陣ボタン、下段にドロップアイテムを並べたカード状にする */
+		.allmap-table thead { display: none; }
+		.allmap-table table, .allmap-table tbody { display: block; }
+		.allmap-table tr {
+			display: grid;
+			grid-template-columns: 1fr auto;
+			grid-template-areas: "addr btn" "items items";
+			align-items: center;
+			row-gap: 8px;
+			padding: 12px 0;
+			border-bottom: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+		}
+		.allmap-table td { display: block; border: none !important; height: auto !important; padding: 0 8px !important; }
+		.allmap-table td.allmap-addr { grid-area: addr; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+		.allmap-table td.allmap-drops { grid-area: items; }
+		.allmap-table td.sortie-cell { grid-area: btn; }
+		.allmap-table tr.row-sortie { background: rgba(var(--v-theme-primary), .14); }
+		.allmap-table tr.row-sortie td { background: transparent; }
 	}
 	.breakdown { font-size: .72rem; line-height: 1.5; white-space: nowrap; color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity)); }
+	/* 刀剣男士selectのレア度絞込: 小さめのチェックボックスを横一列・中央寄せ（狭い画面では折り返す） */
+	.rare-filter { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 20px; }
+	.rare-filter .v-checkbox { flex: 0 0 auto; }
+	.rare-filter .v-label { font-size: .85rem; }
 </style>
 </head>
 <body>
@@ -156,11 +185,22 @@
 							</v-tabs>
 
 							<div v-show="targetTab === 'item'">
+								<!-- 目標selectの選択肢をキーワード（名称・読み）で絞り込む。2文字未満なら絞り込まない -->
+								<v-text-field
+									id="target-search"
+									v-model="targetSearch"
+									placeholder="キーワードで絞り込み（2文字以上）"
+									prepend-inner-icon="mdi-magnify"
+									variant="outlined" density="compact"
+									clearable hide-details
+									class="mb-2"
+								></v-text-field>
 								<v-select
 									id="target-select"
 									v-model="targetIds"
-									:items="targetSelectItems"
+									:items="targetSelectItemsFiltered"
 									label="最終的に欲しいアイテム（複数選択可）"
+									no-data-text="該当するアイテムがありません"
 									multiple chips closable-chips clearable
 									variant="outlined" density="comfortable"
 									hide-details
@@ -169,11 +209,30 @@
 							</div>
 
 							<div v-show="targetTab === 'sword'">
+								<!-- 刀剣男士selectの選択肢をキーワード（名称・読み）で絞り込む。2文字未満なら絞り込まない（レア度の絞込と AND） -->
+								<v-text-field
+									id="sword-search"
+									v-model="swordSearch"
+									placeholder="キーワードで絞り込み（2文字以上）"
+									prepend-inner-icon="mdi-magnify"
+									variant="outlined" density="compact"
+									clearable hide-details
+									class="mb-2"
+								></v-text-field>
+								<!-- レア度の絞込（未チェック・全チェックなら全件表示） -->
+								<div class="rare-filter mb-2">
+									<v-checkbox
+										v-for="g in rareGroups" :key="g"
+										v-model="rareFilter" :value="g" :label="g"
+										density="compact" hide-details color="primary"
+									></v-checkbox>
+								</div>
 								<v-select
 									id="sword-select"
 									v-model="swordIds"
 									:items="swordSelectItems"
 									label="強化したい刀剣男士（複数選択可）"
+									no-data-text="該当する刀剣男士がいません"
 									multiple chips closable-chips clearable
 									variant="outlined" density="comfortable"
 									hide-details
@@ -331,8 +390,53 @@
 
 					<!-- 推奨アドレス -->
 					<v-card border flat>
-						<v-card-title class="section-title pt-4">推奨マップ</v-card-title>
-						<v-card-text>
+						<v-card-title class="section-title pt-4 d-flex align-center flex-wrap ga-2">
+							<span>推奨マップ</span>
+							<!-- 推奨マップ ⇔ 全マップ一覧 の切替 -->
+							<v-btn size="small" variant="tonal" color="primary" class="ms-auto"
+								:prepend-icon="showAllMaps ? 'mdi-arrow-left' : 'mdi-map-outline'"
+								@click="toggleAllMaps">{{ showAllMaps ? '推奨マップに戻る' : '全マップ表示' }}</v-btn>
+						</v-card-title>
+						<v-card-text v-if="showAllMaps">
+							<!-- ===== 全マップ一覧（計算の有無に関係なく、map.json の全マップを面ごとに表示） ===== -->
+							<div v-if="!allMapAreas.length" class="muted">マップが登録されていません。</div>
+							<template v-else>
+								<v-tabs v-model="allMapArea" show-arrows density="compact" hide-slider class="box-tabs mb-3">
+									<v-tab v-for="g in allMapAreas" :key="g.area" :value="g.area">{{ g.label }}</v-tab>
+								</v-tabs>
+								<v-table density="compact" class="allmap-table">
+									<thead>
+										<tr>
+											<th>マップ</th>
+											<th>ドロップアイテム</th>
+											<th class="text-center">出陣</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr v-for="m in allMapRows" :key="m.code" :class="{ 'row-sortie': m.code === sortieCode }">
+											<td class="allmap-addr">
+												<div class="addr-code">{{ m.code }}</div>
+												<div class="addr-name">{{ m.name }}</div>
+											</td>
+											<td class="allmap-drops">
+												<div class="chips">
+													<v-chip v-for="id in m.drop" :key="id" size="small" label variant="tonal">{{ nameOf(id) }}</v-chip>
+												</div>
+											</td>
+											<td class="text-center sortie-cell">
+												<!-- 推奨マップ表と同じ見た目・挙動。出陣中の行のボタンは押せない -->
+												<v-btn size="small" class="font-weight-bold"
+													:color="m.code === sortieCode ? 'primary' : 'accent'"
+													:variant="m.code === sortieCode ? 'tonal' : 'flat'"
+													:disabled="m.code === sortieCode"
+													@click="onSortie(m.code)">{{ m.code === sortieCode ? '出陣中' : '出陣' }}</v-btn>
+											</td>
+										</tr>
+									</tbody>
+								</v-table>
+							</template>
+						</v-card-text>
+						<v-card-text v-else>
 							<v-alert type="info" variant="tonal" density="compact" class="mb-4" icon="mdi-information-outline">
 								<div class="pre-line text-body-2">{{ priorityExplanation }}</div>
 							</v-alert>
@@ -497,6 +601,7 @@ const PuzCalc = (() => {
 		const emptyText = [];
 		const badNoDrop = [];
 		const badNoShow = [];
+		const badYomi = [];
 		items.forEach((it, i) => {
 			const pos = `item.json の ${i + 1} 番目の要素`;
 			if (!isPlainObject(it)) {
@@ -518,6 +623,8 @@ const PuzCalc = (() => {
 			if (hasOwn(it, 'no_drop') && typeof it.no_drop !== 'boolean') badNoDrop.push(idOk ? it.id : pos);
 			// no_show（目標selectに出さないアイテムの印）は任意。書くなら true / false
 			if (hasOwn(it, 'no_show') && typeof it.no_show !== 'boolean') badNoShow.push(idOk ? it.id : pos);
+			// yomi（キーワード絞込用の読み）は任意。書くなら文字列（空文字は「text が平仮名だけ」の意味で正常）
+			if (hasOwn(it, 'yomi') && typeof it.yomi !== 'string') badYomi.push(idOk ? it.id : pos);
 		});
 		if (duplicated.size) {
 			errors.push(`item.json: アイテムIDが重複しています:\n${[...duplicated].join('\n')}`);
@@ -531,7 +638,43 @@ const PuzCalc = (() => {
 		if (badNoShow.length) {
 			warnings.push(`item.json: no_show が true / false ではないアイテムがあります。目標の選択肢には表示します:\n${badNoShow.join('\n')}`);
 		}
+		if (badYomi.length) {
+			warnings.push(`item.json: yomi が文字列ではないアイテムがあります。キーワード絞込では名称（text）だけで判定します:\n${badYomi.join('\n')}`);
+		}
 		return { errors, warnings };
+	}
+
+	// ---------------------------------------------------------------
+	// 目標selectのキーワード絞込
+	// ---------------------------------------------------------------
+
+	/** キーワード絞込を有効にする最小文字数（trim 後） */
+	const ITEM_KEYWORD_MIN_LENGTH = 2;
+
+	/**
+	 * キーワード比較用の正規化。カタカナ（ァ〜ヶ）をひらがなに変え、英字を小文字にする。
+	 * 文字列以外は空文字として扱う。
+	 */
+	function normalizeKeyword(s) {
+		if (typeof s !== 'string') return '';
+		return s
+			.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60))
+			.toLowerCase();
+	}
+
+	/**
+	 * アイテムがキーワードに一致するか（名称 text または読み yomi への部分一致）。
+	 * キーワードは trim 後 ITEM_KEYWORD_MIN_LENGTH 文字未満なら絞り込まない（常に true）。
+	 * yomi が空文字・未定義・文字列以外なら text だけで判定する。
+	 * 刀剣男士の絞込にも { text: name, yomi } の形で使う。
+	 */
+	function matchesItemKeyword(item, keyword) {
+		const q = normalizeKeyword(typeof keyword === 'string' ? keyword.trim() : '');
+		if (q.length < ITEM_KEYWORD_MIN_LENGTH) return true;
+		if (!item || typeof item !== 'object') return false;
+		if (normalizeKeyword(item.text).includes(q)) return true;
+		const yomi = normalizeKeyword(item.yomi);
+		return yomi !== '' && yomi.includes(q);
 	}
 
 	/** マップから入手できないアイテム（item.json で no_drop: true）のIDの集合 */
@@ -980,11 +1123,15 @@ const PuzCalc = (() => {
 		Object.freeze({ key: '10-20', label: '10→20' }),
 		Object.freeze({ key: '20-30', label: '20→30' }),
 		Object.freeze({ key: '30-35', label: '30→35' }),
+		Object.freeze({ key: '35-40', label: '35→40' }),
 	]);
 
 	/**
 	 * 刀剣男士マスタ（sword.json）の検証。
-	 * 各要素は { id: 刀剣男士ID, name: 名前（表示名としてそのまま使う） }。並び順が刀剣男士selectの表示順になる。
+	 * 各要素は { id: 刀剣男士ID, name: 名前（表示名としてそのまま使う）, rare: レア度グループ（任意） }。
+	 * 並び順が刀剣男士selectの表示順になる。
+	 * rare は "恒常" / "限定" / "イベント" / "通常" のいずれか（絞込に使う）。文字列でない場合は警告のみ（エラーにはしない）。
+	 * yomi（キーワード絞込用の読み）は任意。書くなら文字列。文字列でない場合は警告のみ（名称だけで絞り込む）。
 	 */
 	function validateSwordMaster(list) {
 		const errors = [];
@@ -995,6 +1142,7 @@ const PuzCalc = (() => {
 		}
 		const seen = new Set();
 		const duplicated = new Set();
+		const badYomi = [];
 		list.forEach((sw, i) => {
 			const pos = `sword.json の ${i + 1} 番目の要素`;
 			if (!isPlainObject(sw)) {
@@ -1007,9 +1155,18 @@ const PuzCalc = (() => {
 				seen.add(sw.id);
 			}
 			if (typeof sw.name !== 'string' || sw.name.trim() === '') errors.push(`${pos}: name が空でない文字列ではありません。`);
+			// レア度は絞込にしか使わないので、不正でも警告にとどめる（その刀剣男士はどのグループにも該当しない扱い）
+			if (Object.prototype.hasOwnProperty.call(sw, 'rare') && typeof sw.rare !== 'string') {
+				warnings.push(`${pos}: rare が文字列ではありません（${JSON.stringify(sw.rare)}）。レア度の絞込の対象外になります。`);
+			}
+			// yomi（キーワード絞込用の読み）は任意。書くなら文字列
+			if (hasOwn(sw, 'yomi') && typeof sw.yomi !== 'string') badYomi.push(typeof sw.id === 'string' && sw.id !== '' ? sw.id : pos);
 		});
 		if (duplicated.size) {
 			errors.push(`sword.json: 刀剣男士IDが重複しています:\n${[...duplicated].join('\n')}`);
+		}
+		if (badYomi.length) {
+			warnings.push(`sword.json: yomi が文字列ではない刀剣男士がいます。キーワード絞込では名称（name）だけで判定します:\n${badYomi.join('\n')}`);
 		}
 		return { errors, warnings };
 	}
@@ -1081,8 +1238,10 @@ const PuzCalc = (() => {
 	}
 
 	/**
-	 * 刀剣男士マスタとレシピを、画面で使う1人分の形 { id, name, stages } にまとめる。
+	 * 刀剣男士マスタとレシピを、画面で使う1人分の形 { id, name, rare, yomi, stages } にまとめる。
 	 * 並びはマスタ（sword.json）の順。レシピがない刀剣男士は stages を空（全段階が調査中）にする。
+	 * rare はレア度グループ（文字列でなければ空文字）。
+	 * yomi はキーワード絞込用の読み（文字列でなければ空文字。空文字なら名称だけで判定する）。
 	 * どちらも検証済みである前提。
 	 */
 	function buildSwords(masterList, recipeList) {
@@ -1090,6 +1249,8 @@ const PuzCalc = (() => {
 		return masterList.map((sw) => ({
 			id: sw.id,
 			name: sw.name,
+			rare: typeof sw.rare === 'string' ? sw.rare : '',
+			yomi: typeof sw.yomi === 'string' ? sw.yomi : '',
 			stages: stagesById.get(sw.id) || {},
 		}));
 	}
@@ -1142,6 +1303,9 @@ const PuzCalc = (() => {
 	return {
 		SCORE_WEIGHTS,
 		validateItemMaster,
+		ITEM_KEYWORD_MIN_LENGTH,
+		normalizeKeyword,
+		matchesItemKeyword,
 		buildItemNameMap,
 		buildItemOrderMap,
 		buildNoDropSet,
@@ -1250,11 +1414,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PuzCalc;
 				addressCounts: new Map(),
 				noDropIds: new Set(),    // マップから入手できないアイテムID（item.json で no_drop: true）
 				noShowIds: new Set(),    // 目標selectに出さないアイテムID（item.json で no_show: true）
-				swords: [],              // 刀剣男士 { id, name, stages }（sword.json の並び順）
+				swords: [],              // 刀剣男士 { id, name, rare, yomi, stages }（sword.json の並び順）
 				swordMap: new Map(),     // 刀剣男士ID → 刀剣男士
 			});
 
 			const targetIds = ref([]);              // 目標アイテムID（選択した順）
+			const targetSearch = ref('');           // 目標selectのキーワード絞込（保存しない。クリアで null になる）
 			const targetQtyInputs = reactive({});   // 目標アイテムID → 必要数量の入力欄の文字列
 			const resultTab = ref('all');           // 計算結果のタブ（'all' または目標アイテムID）
 			// 目標に追加されたアイテムの必要数量は 1 から始める
@@ -1268,6 +1433,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PuzCalc;
 			const targetTab = ref('item');
 			const swordIds = ref([]);               // 選んだ刀剣男士ID（選択した順）
 			const swordStageSel = reactive({});     // 刀剣男士ID → 選んだ強化段階キーの配列
+			// 刀剣男士selectのレア度絞込（チェックボックスの並び順。保存はしない）
+			const rareGroups = ['限定', 'イベント', '恒常', '通常'];
+			const rareFilter = ref([]);             // チェックしたレア度グループ（初期は全て未チェック）
+			const swordSearch = ref('');            // 刀剣男士selectのキーワード絞込（保存しない。クリアで null になる）
 			// 刀剣男士の選択を外したら、その段階の選択も消す（もう一度選んだときは未選択から始める）
 			watch(swordIds, (ids) => {
 				if (!Array.isArray(ids)) { swordIds.value = []; return; }
@@ -1330,14 +1499,30 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PuzCalc;
 			};
 
 			// 刀剣男士selectの項目（どの段階も調査中の刀剣男士は選べない）
-			const swordSelectItems = computed(() => master.value.swords.map((sw) => {
-				const known = PuzCalc.SWORD_STAGES.some((s) => PuzCalc.hasKnownSwordStage(sw, s.key));
-				return {
-					title: known ? swordLabel(sw.id) : `${swordLabel(sw.id)}(調査中)`,
-					value: sw.id,
-					props: { disabled: !known },
-				};
-			}));
+			// 絞込は「レア度」と「キーワード」の AND（両方を満たす刀剣男士だけ残す）。
+			//   レア度: 未チェック・全チェックなら条件なし、それ以外はチェックしたグループのどれかに該当すること。
+			//   キーワード: 名称（name）・読み（yomi）への部分一致。2文字未満なら条件なし（PuzCalc.matchesItemKeyword の仕様）。
+			// 選択済みの刀剣男士は、絞込の対象外でも選択肢に残す（チップの表示名が崩れないように）。並びは sword.json の順のまま。
+			const swordSelectItems = computed(() => {
+				const checked = new Set(rareFilter.value);
+				const filterOn = checked.size > 0 && !rareGroups.every((g) => checked.has(g));
+				const keyword = swordSearch.value ?? '';
+				const selected = new Set(Array.isArray(swordIds.value) ? swordIds.value : []);
+				return master.value.swords
+					.filter((sw) => {
+						if (selected.has(sw.id)) return true;
+						const rareOk = !filterOn || checked.has(sw.rare);
+						return rareOk && PuzCalc.matchesItemKeyword({ text: sw.name, yomi: sw.yomi }, keyword);
+					})
+					.map((sw) => {
+						const known = PuzCalc.SWORD_STAGES.some((s) => PuzCalc.hasKnownSwordStage(sw, s.key));
+						return {
+							title: known ? swordLabel(sw.id) : `${swordLabel(sw.id)}(調査中)`,
+							value: sw.id,
+							props: { disabled: !known },
+						};
+					});
+			});
 
 			// 選んだ刀剣男士ID（選んだ順ではなく、刀剣男士selectと同じ sword.json の順）
 			const orderedSwordIds = computed(() => PuzCalc.sortIdsByRank(
@@ -1382,6 +1567,21 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PuzCalc;
 			const targetSelectRank = computed(() => new Map(
 				targetSelectItems.value.map((x, i) => [x.value, i]),
 			));
+
+			/**
+			 * キーワードで絞り込んだ目標selectの項目（v-select の :items 専用）。
+			 * targetSelectItems（並び順の基準。targetSelectRank の元）は絞り込まず、ここで別に作る。
+			 * 選択済みのアイテムは、チップの表示名が崩れないよう絞込の対象外でも残す。
+			 */
+			const targetSelectItemsFiltered = computed(() => {
+				const keyword = targetSearch.value ?? '';
+				const all = targetSelectItems.value;
+				const q = keyword.trim();
+				if (q.length < PuzCalc.ITEM_KEYWORD_MIN_LENGTH) return all;
+				const itemById = new Map(master.value.items.map((it) => [it.id, it]));
+				const selected = new Set(targetIds.value);
+				return all.filter((x) => selected.has(x.value) || PuzCalc.matchesItemKeyword(itemById.get(x.value), q));
+			});
 
 			/**
 			 * 必要数量の行（アイテムタブの目標と、刀剣男士由来のアイテムを合算して1アイテム1行）。
@@ -1455,6 +1655,41 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PuzCalc;
 				const e = sortieCode.value && master.value.addressTable[sortieCode.value];
 				return new Set(e ? e.drop : []);
 			});
+
+			// ----- 全マップ一覧（推奨マップカードの「全マップ表示」。表示状態は保存しない） -----
+			const showAllMaps = ref(false);
+			const allMapArea = ref(null);   // 選択中の面（マップコード先頭の面番号の文字列。例 "01"）
+			/** マップコードから面番号の文字列を取り出す（"01-02" → "01"） */
+			const areaOf = (code) => String(code).split('-')[0];
+			/** map.json の全マップを面ごとにまとめる（面・マップとも map.json の並び順＝コード昇順） */
+			const allMapAreas = computed(() => {
+				const groups = new Map();
+				for (const [code, e] of Object.entries(master.value.addressTable)) {
+					const area = areaOf(code);
+					if (!groups.has(area)) {
+						const n = Number(area);
+						// タブのラベルは先頭ゼロなしの「1面」。数値にできないときはそのまま表示する
+						groups.set(area, { area, label: `${Number.isFinite(n) ? n : area}面`, maps: [] });
+					}
+					groups.get(area).maps.push({ code, name: e.name, drop: e.drop });
+				}
+				return [...groups.values()];
+			});
+			/** 選択中の面のマップ一覧 */
+			const allMapRows = computed(() => {
+				const g = allMapAreas.value.find((x) => x.area === allMapArea.value);
+				return g ? g.maps : [];
+			});
+			/** 「全マップ表示」⇔「推奨マップに戻る」の切替。開くたびに、出陣中のマップの面（なければ最初の面）を選ぶ */
+			function toggleAllMaps() {
+				showAllMaps.value = !showAllMaps.value;
+				if (!showAllMaps.value) return;
+				const areas = allMapAreas.value;
+				const sortieArea = sortieCode.value ? areaOf(sortieCode.value) : null;
+				allMapArea.value = areas.some((g) => g.area === sortieArea)
+					? sortieArea
+					: (areas.length ? areas[0].area : null);
+			}
 
 			// 所持数一覧（検索・絞り込み）
 			const inventoryRows = computed(() => {
@@ -1711,8 +1946,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PuzCalc;
 
 			return {
 				loading, ready, dataErrors,
-				targetIds, targetQtyInputs, targetSelectItems, canCalculate, resultTab, resultView,
+				targetIds, targetQtyInputs, targetSelectItems, targetSearch, targetSelectItemsFiltered, canCalculate, resultTab, resultView,
 				targetTab, swordIds, swordStageSel, swordSelectItems, swordStageRows, swordLabel,
+				rareGroups, rareFilter, swordSearch,
 				targetRows, onTargetQtyInput, onResetTargetQty,
 				inventoryInputs, inventorySearch, inventoryFilter, inventoryRows,
 				result, isStale, snackbar,
@@ -1722,6 +1958,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PuzCalc;
 				onInventoryInput, onCalculate,
 				menuOpen,
 				sortieCode, sortieName, onSortie,
+				showAllMaps, allMapArea, allMapAreas, allMapRows, toggleAllMaps,
 				showNonzeroFilter: SHOW_NONZERO_FILTER,
 			};
 		},
