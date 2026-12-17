@@ -3904,14 +3904,85 @@
 			}
 			,{
 				"stage_id":5
-				,"stage_name":"(調査中)"
+				,"stage_name":"大掃除3日目：ホコリをかけて！"
 				,"reward":[
 					{
-						"point": 1,
+						"point": 120,
+						"item_id": "item021",
+						"sword_id": "",
+						"text": "",
+						"value": 5
+					}
+					,{
+						"point": 250,
+						"item_id": "item016",
+						"sword_id": "",
+						"text": "",
+						"value": 5
+					}
+					,{
+						"point": 410,
+						"item_id": "item003",
+						"sword_id": "",
+						"text": "",
+						"value": 5
+					}
+					,{
+						"point": 570,
+						"item_id": "item010",
+						"sword_id": "",
+						"text": "",
+						"value": 1
+					}
+					,{
+						"point": 760,
 						"item_id": "",
 						"sword_id": "",
-						"text": "(調査中)",
+						"text": "大掃除3日目の思い出5-1",
 						"value": 1
+					}
+					,{
+						"point": 970,
+						"item_id": "",
+						"sword_id": "",
+						"text": "[絵馬]師走の大掃除",
+						"value": 1
+					}
+					,{
+						"point": 1190,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)交換札-5",
+						"value": 1
+					}
+					,{
+						"point": 1430,
+						"item_id": "item902",
+						"sword_id": "",
+						"text": "",
+						"value": 1
+					}
+					,{
+						"point": 1690,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)の強化片",
+						"value": 50
+					}
+					,{
+						"point": 1960,
+						"item_id": "",
+						"sword_id": "",
+						"text": "大掃除3日目の思い出5-2",
+						"value": 1
+					}
+					,{
+						"point": 730,
+						"item_id": "",
+						"sword_id": "",
+						"text": "絵馬Pt",
+						"value": 12,
+						"repeat": true
 					}
 				]
 			}
