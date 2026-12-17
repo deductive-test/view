@@ -31,6 +31,28 @@ ul { padding-left: 1em; }
 .inventory-name { flex: 1 1 auto; min-width: 0; font-size: .95rem; cursor: pointer; }
 .inventory-input { flex: 0 0 116px; }
 
+/* ===== タブ（calc.html の目標設定・計算結果、event.html の大掃除のステージ） ===== */
+/* タブだと分かるよう、見出しタブの形にする（選択中=塗りつぶし / それ以外=枠線）。
+   下線でタブの列と中身をつなぎ、ボタン群（v-btn-toggle）とは形で見分けられるようにする */
+.box-tabs { height: auto !important; border-bottom: 2px solid rgb(var(--v-theme-primary)); }
+.box-tabs .v-slide-group__content { gap: 4px; }
+.box-tabs .v-tab.v-btn {
+	height: 36px;
+	border: 1px solid rgba(var(--v-theme-primary), .55);
+	border-bottom: none;
+	border-radius: 8px 8px 0 0;
+	background: rgb(var(--v-theme-surface));
+	color: rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity));
+	text-transform: none;
+	letter-spacing: normal;
+}
+.box-tabs .v-tab.v-tab--selected {
+	border-color: rgb(var(--v-theme-primary));
+	background: rgb(var(--v-theme-primary));
+	color: rgb(var(--v-theme-on-primary));
+	font-weight: 700;
+}
+
 /* ===== スマホ幅 ===== */
 @media (max-width: 599px) {
 	/* 所持数: 5件と6件目の半分まで見せ、残りは一覧の中でスクロール（1行 = 約53px） */

@@ -83,6 +83,12 @@
 	/* 交換終了のマスは少し薄くする（− は押せるので、ボタンは薄くしない） */
 	.exchange-cell--done { background: rgba(var(--v-theme-on-surface), .05); }
 	.exchange-cell--done .exchange-cell__body { opacity: .6; }
+	/* 大掃除: 報酬カードの見出しにする選択中のステージ名（v-card-title は既定で1行に切り詰めるので、長い名前は折り返す） */
+	.stage-title { white-space: normal; overflow-wrap: anywhere; }
+	/* ステージのタブ（calc.html の計算結果のタブと同じく、収まらない分は左右の矢印で移動する。各タブは全角2文字分くらいの幅を確保する） */
+	.stage-tabs .v-tab.v-btn { min-width: 56px; }
+	/* 大掃除の周回報酬の行: 「1,820pt〜」を途中で改行しない */
+	.event-reward--repeat .reward-point { white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -132,11 +138,15 @@
 								hide-details
 								class="mb-3"
 							></v-select>
-							<div class="event-period mb-4">
+							<div class="event-period" :class="eventView.exchangeDeadline ? 'mb-2' : 'mb-4'">
 								<span class="num"><v-icon icon="mdi-calendar-range" size="small" class="mr-1"></v-icon>{{ eventView.period }}</span>
 								<v-chip size="small" label class="font-weight-bold"
 									:color="eventView.status === 'running' ? 'primary' : undefined"
 									:variant="eventView.status === 'running' ? 'flat' : 'tonal'">{{ eventView.remainingText }}</v-chip>
+							</div>
+							<!-- アイテム交換期限（end_exchange があるイベントだけ） -->
+							<div v-if="eventView.exchangeDeadline" class="event-period text-medium-emphasis mb-4">
+								<span class="num"><v-icon icon="mdi-swap-horizontal" size="small" class="mr-1"></v-icon>交換期限：{{ eventView.exchangeDeadline }}</span>
 							</div>
 
 							<!-- シナリオの累計ポイント（交換マスの入力から計算する読み取り専用の表示） -->
@@ -150,9 +160,9 @@
 								hide-details
 								class="scenario-total mb-4"
 							></v-text-field>
-							<!-- 現在のポイント（確定したときに、届いた報酬を所持数に加算する。AUTO_APPLY_REWARDS が false の間は保存だけ） -->
+							<!-- 現在のポイント（確定したときに、届いた報酬を所持数に加算する。AUTO_APPLY_REWARDS が false の間は保存だけ）。大掃除のステージポイントは右列の報酬カードに置く -->
 							<v-text-field
-								v-else
+								v-else-if="!eventView.event.isCleanup"
 								v-model="eventPointText"
 								:label="'現在の' + eventView.event.pointName"
 								:suffix="eventView.event.pointUnit"
@@ -165,14 +175,35 @@
 								@update:focused="(f) => { if (!f) onEventPointCommit(); }"
 								@keyup.enter="onEventPointCommit"
 							></v-text-field>
-							<div v-if="!eventView.event.isScenario" class="event-steps mb-4">
+							<!-- +1 / +5 / +10 / −1 ボタン（大討伐だけ。シナリオ・大掃除では出さない） -->
+							<div v-if="!eventView.event.isScenario && !eventView.event.isCleanup" class="event-steps mb-4">
 								<v-btn v-for="d in [1, 5, 10]" :key="d" variant="tonal" color="primary" :disabled="!ready"
 									@click="onEventPointStep(d)">+{{ d }}</v-btn>
 								<v-btn variant="tonal" :disabled="!ready" @click="onEventPointStep(-1)">−1</v-btn>
 							</div>
 
+							<!-- 大掃除: 選択中のステージの目標までの状況・通常報酬の獲得数・周回報酬の獲得回数（ノルマ達成率は出さない） -->
+							<template v-if="eventView.event.isCleanup">
+								<div v-if="eventView.stage" class="event-stats">
+									<div class="stat-tile">
+										<div class="stat-tile__label">目標まで</div>
+										<div class="stat-tile__value num">{{ fmt(eventView.rest) }}<span class="stat-tile__unit">{{ eventView.event.pointUnit }}</span></div>
+									</div>
+									<div class="stat-tile">
+										<div class="stat-tile__label">獲得済み</div>
+										<div class="stat-tile__value num">{{ eventView.reachedCount }}<span class="stat-tile__unit">/ {{ eventView.stage.rewards.length }}</span></div>
+									</div>
+									<div class="stat-tile">
+										<div class="stat-tile__label">周回</div>
+										<div class="stat-tile__value num">
+											<template v-if="eventView.repeat">{{ fmt(eventView.repeat.count) }}<span class="stat-tile__unit">回</span></template>
+											<template v-else>—</template>
+										</div>
+									</div>
+								</div>
+							</template>
 							<!-- 目標までの状況（シナリオでは出さない） -->
-							<div v-if="!eventView.event.isScenario" class="event-stats">
+							<div v-else-if="!eventView.event.isScenario" class="event-stats">
 								<div class="stat-tile">
 									<div class="stat-tile__label">目標まで</div>
 									<div class="stat-tile__value num">{{ fmt(eventView.rest) }}<span class="stat-tile__unit">{{ eventView.event.pointUnit }}</span></div>
@@ -238,6 +269,69 @@
 											:aria-label="`${c.label} の交換回数を1増やす`" @click="onExchangeStep(c, 1)">+</v-btn>
 									</div>
 								</div>
+							</div>
+						</v-card-text>
+					</v-card>
+					<!-- 大掃除: 上から ステージのタブ → ステージ名（見出し） → 現在のステージポイント → 説明 → 選択中のステージの通常報酬と、末尾に周回報酬 -->
+					<v-card v-else-if="eventView.event.isCleanup" border flat>
+						<!-- ステージのタブ（ラベルはステージ番号。収まらないときは左右の矢印で移動）。カードの角丸に掛からないよう v-card-text の余白の内側に置く -->
+						<v-card-text v-if="eventView.stageTabs.length" class="pb-0">
+							<v-tabs v-model="selectedStageId" show-arrows density="compact" hide-slider class="box-tabs stage-tabs">
+								<v-tab v-for="t in eventView.stageTabs" :key="t.value" :value="t.value">{{ t.title }}</v-tab>
+							</v-tabs>
+						</v-card-text>
+						<template v-if="eventView.stage">
+							<!-- 選択中のステージ名（大討伐の「報酬」の見出しと同じ扱い。長い名前は折り返す） -->
+							<v-card-title class="section-title stage-title pt-4">{{ eventView.stage.stageName }}</v-card-title>
+							<!-- 現在のステージポイント（確定したときに保存する。大掃除は所持数への加算はしない） -->
+							<v-card-text class="pt-2 pb-3">
+								<v-text-field
+									v-model="eventPointText"
+									:label="'現在の' + eventView.event.pointName"
+									:suffix="eventView.event.pointUnit"
+									type="number" min="0" step="1" inputmode="numeric"
+									variant="outlined" density="comfortable"
+									hide-details="auto"
+									:rules="[qtyRule]"
+									:disabled="!ready"
+									@update:focused="(f) => { if (!f) onEventPointCommit(); }"
+									@keyup.enter="onEventPointCommit"
+								></v-text-field>
+							</v-card-text>
+							<v-card-subtitle class="pb-0">行を押すと、その報酬を目標にします</v-card-subtitle>
+							<v-card-subtitle class="pb-2" style="white-space: normal;">※報酬のアイテムは自動で加算されません。獲得したらアイテム欄に入力してください</v-card-subtitle>
+						</template>
+						<v-card-text>
+							<div v-if="!eventView.stage" class="muted">ステージが登録されていません。</div>
+							<div v-else-if="!eventView.rewards.length && !eventView.repeat" class="muted">報酬が登録されていません。</div>
+							<div v-for="r in eventView.rewards" :key="r.key" class="event-reward"
+								:class="{ 'event-reward--target': r.isTarget, 'event-reward--done': r.reached }"
+								role="button" tabindex="0"
+								@click="onSelectEventTarget(r)" @keydown.enter.prevent="onSelectEventTarget(r)">
+								<div class="reward-head">
+									<span class="reward-point num">{{ fmt(r.point) }}{{ eventView.event.pointUnit }}</span>
+									<span class="reward-name">{{ r.label }}<span v-for="(sub, i) in r.subLabels" :key="i" class="reward-sub">{{ sub }}</span></span>
+									<v-chip v-if="r.reached" size="small" label color="accent" variant="flat">獲得済</v-chip>
+									<v-chip v-else-if="r.isTarget" size="small" label color="primary" variant="flat">目標 {{ r.percent }}%</v-chip>
+									<span v-else class="reward-percent num">{{ r.percent }}%</span>
+								</div>
+								<v-progress-linear :model-value="r.percent" height="6" rounded
+									:color="r.reached ? 'accent' : 'primary'" class="mt-2"></v-progress-linear>
+							</div>
+							<!-- 周回報酬（通常報酬の最大ptから、一定ptごとに何回でも獲得。押すと次の獲得ラインを目標にする。バーは次の獲得までの進み具合） -->
+							<div v-if="eventView.repeat" :key="eventView.repeat.key" class="event-reward event-reward--repeat"
+								:class="{ 'event-reward--target': eventView.repeat.isTarget }"
+								role="button" tabindex="0"
+								@click="onSelectEventTarget({ point: eventView.repeat.nextPoint })"
+								@keydown.enter.prevent="onSelectEventTarget({ point: eventView.repeat.nextPoint })">
+								<div class="reward-head">
+									<span class="reward-point num">{{ fmt(eventView.repeat.maxPoint) }}{{ eventView.event.pointUnit }}〜</span>
+									<span class="reward-name">{{ eventView.repeat.label }}<span v-for="(sub, i) in eventView.repeat.subLabels" :key="i" class="reward-sub">{{ sub }}</span><span class="reward-sub num">{{ fmt(eventView.repeat.interval) }}{{ eventView.event.pointUnit }}ごとに繰り返し獲得</span></span>
+									<v-chip v-if="eventView.repeat.count > 0" size="small" label color="accent" variant="flat">獲得 {{ fmt(eventView.repeat.count) }}回</v-chip>
+									<v-chip v-else-if="eventView.repeat.isTarget" size="small" label color="primary" variant="flat">目標 {{ eventView.repeat.percent }}%</v-chip>
+									<span v-else class="reward-percent num">{{ eventView.repeat.percent }}%</span>
+								</div>
+								<v-progress-linear :model-value="eventView.repeat.percent" height="6" rounded color="primary" class="mt-2"></v-progress-linear>
 							</div>
 						</v-card-text>
 					</v-card>
@@ -377,6 +471,28 @@ const EventCalc = (() => {
 		return ev.endMs + MINUTE_MS;
 	}
 
+	/**
+	 * アイテム交換期限の終了時刻（ミリ秒）。end_exchange も「12:59 まで」の意味なので、その1分間の終わりまでを有効とする。
+	 * end_exchange のないイベントは null
+	 */
+	function exchangeEndMs(ev) {
+		return ev.endExchangeMs === null || ev.endExchangeMs === undefined ? null : ev.endExchangeMs + MINUTE_MS;
+	}
+
+	/** 曜日（日本語1文字。Date の getUTCDay の順） */
+	const WEEKDAY_JA = ['日', '月', '火', '水', '木', '金', '土'];
+
+	/**
+	 * 「YYYY-MM-DD HH:mm」（日本時間）→「YYYY/MM/DD(曜) HH:mm」。
+	 * 曜日は文字列の年月日から Date.UTC で求める（端末のタイムゾーンには依存しない）。形式が違う・存在しない日時なら null
+	 */
+	function formatJstDateTimeWithWeekday(text) {
+		if (Number.isNaN(parseJstDateTime(text))) return null;
+		const [, y, mo, d, hm] = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})$/.exec(text);
+		const weekday = WEEKDAY_JA[new Date(Date.UTC(Number(y), Number(mo) - 1, Number(d))).getUTCDay()];
+		return `${y}/${mo}/${d}(${weekday}) ${hm}`;
+	}
+
 	/** イベントの状態: 'before'（開催前） / 'running'（開催中） / 'ended'（終了） */
 	function eventStatus(ev, nowMs) {
 		if (nowMs < ev.startMs) return 'before';
@@ -418,12 +534,16 @@ const EventCalc = (() => {
 
 	/** シナリオのイベントの type（報酬をポイント到達でもらうのではなく、交換所で交換する） */
 	const SCENARIO_TYPE = 'シナリオ';
+	/** 大掃除のイベントの type（ステージごとに独立したポイントと報酬を持ち、各ステージに周回報酬がある） */
+	const CLEANUP_TYPE = '大掃除';
 
 	/**
 	 * イベントマスタ（event.json）の検証と正規化。
 	 * 各要素は { id, name, type, start, end, point_name, point_unit, reward: [{ point, item_id, sword_id, text, value, limit }] }。
 	 *   type        : 「シナリオ」なら交換所として表示する（それ以外は報酬の一覧）
 	 *   start / end : 「YYYY-MM-DD HH:mm」（日本時間）
+	 *   end_exchange: 任意。アイテム交換期限（イベント終了後もしばらく交換できる猶予の締切）。「YYYY-MM-DD HH:mm」（日本時間）。
+	 *                 書いてあれば形式と、end 以降であることを検証する。期限を過ぎたイベントの進捗は pruneEventProgress で整理する
 	 *   reward      : 5つのメンバは常に書く。item_id / sword_id / text は、使わないものを空文字（""）にする
 	 *     item_id  : item.json のアイテム。「名前 x個数」と表示し、ラインに達したら所持数に加算する
 	 *     sword_id : sword.json の刀剣男士。「名前 x個数」（個数がなければ名前のみ）と表示するだけで、所持数には加算しない
@@ -433,14 +553,29 @@ const EventCalc = (() => {
 	 *   reward.value: 個数（1以上の整数）。item_id があるときは必須。sword_id / text だけのときは null または省略可（表示に個数を付けない）
 	 *   reward.limit: 交換できる回数の上限（1以上の整数）。type が「シナリオ」のときだけ必須で、それ以外では見ない
 	 *   メンバが無い場合は、空文字（value は null）と同じに扱う
+	 * type が「大掃除」のときは、reward を「ステージ」の配列として読む:
+	 *   reward: [{ stage_id, stage_name, reward: [{ point, item_id, sword_id, text, value, repeat }] }]
+	 *     stage_id  : 1以上の整数（イベント内で重複不可）。表示の順番（小さい順）とタブのラベルに使う
+	 *     stage_name: 空でない文字列（「大掃除初日：煤を払おう」など）
+	 *     reward    : そのステージの報酬。各メンバの意味は上の reward と同じ（ステージポイントの累計で獲得する）
+	 *     repeat    : 任意（boolean）。true の報酬は「周回報酬」で、ステージ内に最大1つ。
+	 *                 point は「何ptごとか（間隔）」を表し、通常報酬の最大ptを超えたあと、その間隔ごとに何回でも獲得できる
 	 * 誤りのあるイベントは表示しない（他のイベントは使える）。素材計算には影響させない。
 	 * nameMap : アイテムID → 名前（null のときは item_id の存在確認をしない）
 	 * swordMap: 刀剣男士ID → 名前（null のときは sword_id の存在確認をしない）
-	 * 戻り値の events は [{ id, name, start, end, startMs, endMs, pointName, pointUnit, isScenario, rewards }]（ファイルの記載順）
+	 * 戻り値の events は [{ id, name, start, end, startMs, endMs, endExchange, endExchangeMs, pointName, pointUnit, isScenario, isCleanup, rewards, stages? }]（ファイルの記載順）
+	 *   endExchange  : end_exchange の文字列（「YYYY-MM-DD HH:mm」）。書いていなければ null
+	 *   endExchangeMs: end_exchange を parseJstDateTime で変換したミリ秒（その分の始まり）。書いていなければ null
 	 *   isScenario: type が「シナリオ」なら true
+	 *   isCleanup : type が「大掃除」なら true（このとき rewards は空配列で、報酬は stages に入る）
 	 *   rewards: [{ key: 報酬のキー（進捗の記録に使う）, index: reward 内の位置, point, itemId, swordId, value, text }]（point の小さい順。シナリオは記載順で、limit も持つ）
 	 *     itemId / swordId / text は未設定なら null。value は sword_id / text だけの報酬で個数がなければ null
 	 *   key は報酬の中身から作る（rewardKeyOf）。報酬を途中に挿入・並べ替えしても、加算済みの記録がずれない
+	 *   stages（大掃除のみ）: [{ stageId, stageName, rewards, repeatReward, maxPoint }]（stage_id の小さい順）
+	 *     rewards     : 通常報酬（上の rewards と同じ形 ＋ repeat: false。point の小さい順、同じ point は記載順）
+	 *     repeatReward: 周回報酬（同じ形 ＋ repeat: true。point は間隔）。なければ null
+	 *     maxPoint    : 通常報酬の最大 point（通常報酬がなければ0）。周回報酬はここから数え始める
+	 *     key はステージ内で一意（周回報酬は先頭に「repeat:」を付けて、通常報酬と重ならないようにする）
 	 */
 	function validateEvents(list, nameMap, swordMap) {
 		const errors = [];
@@ -456,6 +591,127 @@ const EventCalc = (() => {
 		const duplicatedKeys = [];
 		const skipped = [];   // item_id・sword_id・text がすべて空のため飛ばした報酬
 		const isText = (v) => typeof v === 'string' && v.trim() !== '';
+
+		/**
+		 * 報酬1件の検証と正規化（大討伐・シナリオの reward と、大掃除の各ステージの reward で共通）。
+		 * 誤りは errs に追加する。オブジェクトでない報酬は null、item_id・sword_id・text がすべて空の報酬は skipped に記録して null を返す。
+		 *   rw        : 報酬（event.json の要素）
+		 *   j         : 報酬の配列内の位置（index になる）
+		 *   rpos      : エラーメッセージに付ける位置の説明（「reward の 3 番目」など）
+		 *   errs      : そのイベントのエラーの配列
+		 *   skipLabel : 飛ばした報酬の記録に付けるイベントの説明
+		 *   isScenario: シナリオなら limit も検証して持たせる
+		 */
+		const parseReward = (rw, j, rpos, errs, skipLabel, isScenario) => {
+			if (!isPlainObject(rw)) {
+				errs.push(`${rpos}: オブジェクトではありません。`);
+				return null;
+			}
+			// item_id / sword_id / text: 空文字（前後の空白だけも含む）は「未設定」。メンバが無い・null も未設定として扱う
+			const optText = (key) => {
+				const v = rw[key];
+				if (v === undefined || v === null) return '';
+				if (typeof v !== 'string') {
+					errs.push(`${rpos}: ${key} が文字列ではありません（${JSON.stringify(v)}）。`);
+					return '';
+				}
+				return v.trim();
+			};
+			const itemId = optText('item_id');
+			const swordId = optText('sword_id');
+			const text = optText('text');
+			if (itemId === '' && swordId === '' && text === '') {
+				// すべて空の報酬は飛ばす（イベント自体は表示する）
+				skipped.push(`${skipLabel}: ${rpos}`);
+				return null;
+			}
+			if (!Number.isSafeInteger(rw.point) || rw.point <= 0) errs.push(`${rpos}: point が1以上の整数ではありません（${JSON.stringify(rw.point)}）。`);
+			const hasCount = rw.value !== undefined && rw.value !== null;
+			if (itemId !== '') {
+				// アイテムの報酬は個数が必須
+				if (!Number.isSafeInteger(rw.value) || rw.value <= 0) errs.push(`${rpos}: value が1以上の整数ではありません（${JSON.stringify(rw.value)}）。`);
+				else if (nameMap && !nameMap.has(itemId)) unknownIds.add(itemId);
+			} else if (hasCount && (!Number.isSafeInteger(rw.value) || rw.value <= 0)) {
+				// sword_id / text だけの報酬は個数が任意（書いてあれば1以上の整数）
+				errs.push(`${rpos}: value が1以上の整数ではありません（${JSON.stringify(rw.value)}）。`);
+			}
+			// 刀剣男士マスタにない sword_id は、表示はする（名前はIDのまま）
+			if (swordId !== '' && swordMap && !swordMap.has(swordId)) unknownSwordIds.add(swordId);
+			if (isScenario && (!Number.isSafeInteger(rw.limit) || rw.limit <= 0)) errs.push(`${rpos}: limit が1以上の整数ではありません（${JSON.stringify(rw.limit)}）。`);
+			return {
+				index: j,
+				point: rw.point,
+				itemId: itemId !== '' ? itemId : null,
+				swordId: swordId !== '' ? swordId : null,
+				value: hasCount ? rw.value : null,
+				text: text !== '' ? text : null,
+				...(isScenario ? { limit: rw.limit } : {}),
+			};
+		};
+
+		/**
+		 * 報酬のキーを付ける。同じ範囲（イベント、大掃除はステージ）内で重なったら、記載順で2つ目以降に「#2」「#3」…を付けて区別する。
+		 *   prefixOf: 報酬ごとのキーの接頭辞（大掃除の周回報酬の「repeat:」。なければ空文字）
+		 *   dupLabel: 重なったときの警告に付ける説明
+		 */
+		const assignRewardKeys = (rewards, dupLabel, prefixOf = () => '') => {
+			const keyCount = new Map();
+			for (const r of rewards) {
+				const base = prefixOf(r) + rewardKeyOf(r);
+				const n = (keyCount.get(base) || 0) + 1;
+				keyCount.set(base, n);
+				r.key = n === 1 ? base : `${base}#${n}`;
+				if (n === 2) duplicatedKeys.push(`${dupLabel}: ${base}`);
+			}
+		};
+
+		/**
+		 * 大掃除の reward（ステージの配列）の検証と正規化。誤りは errs に追加する。
+		 * 戻り値: [{ stageId, stageName, rewards, repeatReward, maxPoint }]（stage_id の小さい順。key はまだ付けない）
+		 */
+		const parseCleanupStages = (stageList, errs, skipLabel) => {
+			const stages = [];
+			const seenStageIds = new Set();
+			stageList.forEach((st, k) => {
+				const spos = `reward の ${k + 1} 番目のステージ`;
+				if (!isPlainObject(st)) {
+					errs.push(`${spos}: オブジェクトではありません。`);
+					return;
+				}
+				if (!Number.isSafeInteger(st.stage_id) || st.stage_id < 1) errs.push(`${spos}: stage_id が1以上の整数ではありません（${JSON.stringify(st.stage_id)}）。`);
+				else if (seenStageIds.has(st.stage_id)) errs.push(`${spos}: stage_id「${st.stage_id}」が重複しています。`);
+				else seenStageIds.add(st.stage_id);
+				if (!isText(st.stage_name)) errs.push(`${spos}: stage_name が空でない文字列ではありません。`);
+				if (!Array.isArray(st.reward)) {
+					errs.push(`${spos}: reward が配列ではありません。`);
+					return;
+				}
+				const normal = [];
+				const repeats = [];
+				st.reward.forEach((rw, j) => {
+					const rpos = `${spos}の reward の ${j + 1} 番目`;
+					const r = parseReward(rw, j, rpos, errs, skipLabel, false);
+					if (!r) return;
+					// repeat は任意。書いてあれば boolean
+					if (rw.repeat !== undefined && typeof rw.repeat !== 'boolean') {
+						errs.push(`${rpos}: repeat が true / false ではありません（${JSON.stringify(rw.repeat)}）。`);
+					}
+					r.repeat = rw.repeat === true;
+					(r.repeat ? repeats : normal).push(r);
+				});
+				if (repeats.length > 1) errs.push(`${spos}: repeat が true の報酬（周回報酬）が2つ以上あります。`);
+				stages.push({
+					stageId: st.stage_id,
+					stageName: st.stage_name,
+					// 必要ポイントの小さい順（同じポイントは記載順）
+					rewards: normal.sort((a, b) => a.point - b.point || a.index - b.index),
+					repeatReward: repeats.length ? repeats[0] : null,
+					maxPoint: normal.reduce((max, r) => Math.max(max, r.point), 0),
+				});
+			});
+			return stages.sort((a, b) => a.stageId - b.stageId);
+		};
+
 		list.forEach((ev, i) => {
 			const pos = `event.json の ${i + 1} 番目のイベント`;
 			if (!isPlainObject(ev)) {
@@ -471,58 +727,24 @@ const EventCalc = (() => {
 			if (Number.isNaN(startMs)) errs.push(`start が「YYYY-MM-DD HH:mm」形式の日時ではありません（${JSON.stringify(ev.start)}）。`);
 			if (Number.isNaN(endMs)) errs.push(`end が「YYYY-MM-DD HH:mm」形式の日時ではありません（${JSON.stringify(ev.end)}）。`);
 			if (!Number.isNaN(startMs) && !Number.isNaN(endMs) && endMs < startMs) errs.push('end が start より前です。');
+			// end_exchange（アイテム交換期限）は任意。メンバが無い・null は「期限なし」として扱う
+			const hasExchange = ev.end_exchange !== undefined && ev.end_exchange !== null;
+			const endExchangeMs = hasExchange ? parseJstDateTime(ev.end_exchange) : null;
+			if (hasExchange && Number.isNaN(endExchangeMs)) errs.push(`end_exchange が「YYYY-MM-DD HH:mm」形式の日時ではありません（${JSON.stringify(ev.end_exchange)}）。`);
+			else if (hasExchange && !Number.isNaN(endMs) && endExchangeMs < endMs) errs.push('end_exchange が end より前です。');
 			if (!isText(ev.point_name)) errs.push('point_name が空でない文字列ではありません。');
 			// point_unit（「体」など）は任意
 			if (hasOwn(ev, 'point_unit') && typeof ev.point_unit !== 'string') errs.push('point_unit が文字列ではありません。');
 			const isScenario = ev.type === SCENARIO_TYPE;
+			const isCleanup = ev.type === CLEANUP_TYPE;
+			const skipLabel = isText(ev.name) ? ev.name : pos;
 			const rewards = [];
+			let stages = [];
 			if (!Array.isArray(ev.reward)) errs.push('reward が配列ではありません。');
+			else if (isCleanup) stages = parseCleanupStages(ev.reward, errs, skipLabel);
 			else ev.reward.forEach((rw, j) => {
-				const rpos = `reward の ${j + 1} 番目`;
-				if (!isPlainObject(rw)) {
-					errs.push(`${rpos}: オブジェクトではありません。`);
-					return;
-				}
-				// item_id / sword_id / text: 空文字（前後の空白だけも含む）は「未設定」。メンバが無い・null も未設定として扱う
-				const optText = (key) => {
-					const v = rw[key];
-					if (v === undefined || v === null) return '';
-					if (typeof v !== 'string') {
-						errs.push(`${rpos}: ${key} が文字列ではありません（${JSON.stringify(v)}）。`);
-						return '';
-					}
-					return v.trim();
-				};
-				const itemId = optText('item_id');
-				const swordId = optText('sword_id');
-				const text = optText('text');
-				if (itemId === '' && swordId === '' && text === '') {
-					// すべて空の報酬は飛ばす（イベント自体は表示する）
-					skipped.push(`${isText(ev.name) ? ev.name : pos}: ${rpos}`);
-					return;
-				}
-				if (!Number.isSafeInteger(rw.point) || rw.point <= 0) errs.push(`${rpos}: point が1以上の整数ではありません（${JSON.stringify(rw.point)}）。`);
-				const hasCount = rw.value !== undefined && rw.value !== null;
-				if (itemId !== '') {
-					// アイテムの報酬は個数が必須
-					if (!Number.isSafeInteger(rw.value) || rw.value <= 0) errs.push(`${rpos}: value が1以上の整数ではありません（${JSON.stringify(rw.value)}）。`);
-					else if (nameMap && !nameMap.has(itemId)) unknownIds.add(itemId);
-				} else if (hasCount && (!Number.isSafeInteger(rw.value) || rw.value <= 0)) {
-					// sword_id / text だけの報酬は個数が任意（書いてあれば1以上の整数）
-					errs.push(`${rpos}: value が1以上の整数ではありません（${JSON.stringify(rw.value)}）。`);
-				}
-				// 刀剣男士マスタにない sword_id は、表示はする（名前はIDのまま）
-				if (swordId !== '' && swordMap && !swordMap.has(swordId)) unknownSwordIds.add(swordId);
-				if (isScenario && (!Number.isSafeInteger(rw.limit) || rw.limit <= 0)) errs.push(`${rpos}: limit が1以上の整数ではありません（${JSON.stringify(rw.limit)}）。`);
-				rewards.push({
-					index: j,
-					point: rw.point,
-					itemId: itemId !== '' ? itemId : null,
-					swordId: swordId !== '' ? swordId : null,
-					value: hasCount ? rw.value : null,
-					text: text !== '' ? text : null,
-					...(isScenario ? { limit: rw.limit } : {}),
-				});
+				const r = parseReward(rw, j, `reward の ${j + 1} 番目`, errs, skipLabel, isScenario);
+				if (r) rewards.push(r);
 			});
 			if (errs.length) {
 				const label = isText(ev.name) ? `（${ev.name}）` : '';
@@ -530,14 +752,17 @@ const EventCalc = (() => {
 				return;
 			}
 			seen.add(ev.id);
-			// 報酬のキー。同じイベント内で重なったら、記載順で2つ目以降に「#2」「#3」…を付けて区別する
-			const keyCount = new Map();
-			for (const r of rewards) {
-				const base = rewardKeyOf(r);
-				const n = (keyCount.get(base) || 0) + 1;
-				keyCount.set(base, n);
-				r.key = n === 1 ? base : `${base}#${n}`;
-				if (n === 2) duplicatedKeys.push(`${ev.name}: ${base}`);
+			// 報酬のキー（大掃除はステージごとに付け、周回報酬は「repeat:」で通常報酬と区別する）
+			if (isCleanup) {
+				for (const st of stages) {
+					assignRewardKeys(
+						st.repeatReward ? [...st.rewards, st.repeatReward] : st.rewards,
+						`${ev.name}（ステージ ${st.stageId}）`,
+						(r) => (r.repeat ? 'repeat:' : ''),
+					);
+				}
+			} else {
+				assignRewardKeys(rewards, ev.name);
 			}
 			events.push({
 				id: ev.id,
@@ -546,11 +771,15 @@ const EventCalc = (() => {
 				end: ev.end,
 				startMs,
 				endMs,
+				endExchange: hasExchange ? ev.end_exchange : null,
+				endExchangeMs,
 				pointName: ev.point_name,
 				pointUnit: hasOwn(ev, 'point_unit') ? ev.point_unit : '',
 				isScenario,
-				// 必要ポイントの小さい順（同じポイントは記載順）。シナリオは記載順のまま
+				isCleanup,
+				// 必要ポイントの小さい順（同じポイントは記載順）。シナリオは記載順のまま。大掃除は空（報酬は stages）
 				rewards: isScenario ? rewards : [...rewards].sort((a, b) => a.point - b.point || a.index - b.index),
+				...(isCleanup ? { stages } : {}),
 			});
 		});
 		if (unknownIds.size) {
@@ -602,6 +831,50 @@ const EventCalc = (() => {
 	}
 
 	/**
+	 * 大掃除の周回報酬の進み具合。周回報酬は、通常報酬の最大pt（maxPoint）を超えたあと、間隔（周回報酬の point）ごとに獲得できる。
+	 * 1回目は maxPoint + 間隔、2回目は maxPoint + 間隔×2 …で獲得する。
+	 *   count    : 獲得回数（point が maxPoint 以下なら0。超えたら floor((point − maxPoint) ÷ 間隔)）
+	 *   nextPoint: 次の周回報酬を獲得するポイント（maxPoint + (count + 1) × 間隔）
+	 *   percent  : 次の周回報酬までの進み具合（直前の獲得ライン（初回は maxPoint）から次までの割合。小数切り捨ての整数%、0〜100）
+	 *   interval : 間隔
+	 * 周回報酬のないステージは null
+	 */
+	function repeatProgress(stage, point) {
+		const r = stage && stage.repeatReward;
+		if (!r) return null;
+		const interval = r.point;
+		const current = Math.max(0, point || 0);
+		const count = current > stage.maxPoint ? Math.floor((current - stage.maxPoint) / interval) : 0;
+		const lastLine = stage.maxPoint + count * interval;
+		return {
+			interval,
+			count,
+			nextPoint: lastLine + interval,
+			percent: Math.min(100, Math.max(0, Math.floor((current - lastLine) / interval * 100))),
+		};
+	}
+
+	/**
+	 * 大掃除の周回報酬の獲得ライン（maxPoint + 間隔×k、k は1以上）か。目標に保存した値が周回報酬を指しているかの判定に使う
+	 */
+	function isRepeatLine(stage, point) {
+		const r = stage && stage.repeatReward;
+		if (!r || !Number.isSafeInteger(point) || point <= stage.maxPoint) return false;
+		return (point - stage.maxPoint) % r.point === 0;
+	}
+
+	/**
+	 * 大掃除で最初に選ぶステージのID。通常報酬をまだ全部獲得していない（進行中とみなせる）最初のステージ。
+	 * すべて獲得済み（通常報酬のないステージも獲得済みとみなす）なら最後のステージ。ステージがなければ null
+	 *   pointOf: ステージID → そのステージの現在のポイント
+	 */
+	function pickInitialStage(stages, pointOf) {
+		if (!stages.length) return null;
+		const running = stages.find((st) => st.rewards.some((r) => pointOf(st.stageId) < r.point));
+		return (running || stages[stages.length - 1]).stageId;
+	}
+
+	/**
 	 * 現在のポイントに合わせて、所持数に加算する報酬・戻す報酬を求める。
 	 * rewards     : validateEvents で正規化した報酬
 	 * applied     : すでに所持数に加算した報酬の key の配列
@@ -625,7 +898,10 @@ const EventCalc = (() => {
 	 * 形式: { イベントID: { point: 現在のポイント, target: 目標のポイント（未指定は null）, applied: [所持数に加算済みの報酬の key], exchanged: { 報酬の key: 交換済み回数 } } }
 	 *   例: { "ev000001": { "point": 260, "target": null, "applied": ["250:item101"] } }
 	 *   例: { "ev000002": { "point": 500, "target": null, "applied": [], "exchanged": { "10:item101": 2 } } }
+	 *   例: { "ev000004": { "point": 0, "target": null, "applied": [], "stages": { "1": { "point": 1900, "target": 2550 }, "2": { "point": 300, "target": null } } } }
 	 *   exchanged はシナリオの交換所で使う。1以上の安全な整数のものだけ残し、無い・空ならキー自体を付けない
+	 *   stages は大掃除で使う（キーはステージID。point は0以上の安全な整数、target は1以上の安全な整数か null）。
+	 *     キーが1以上の整数の文字列でない・オブジェクトでないステージの要素は捨てる。point / target が不正なら 0 / null にする。無い・空ならキー自体を付けない
 	 * event.json にないイベントの進捗も消さずに残す。applied の文字列以外（開発中の古い index 形式など）は捨てる。
 	 */
 	function sanitizeEventProgress(raw) {
@@ -639,11 +915,20 @@ const EventCalc = (() => {
 			const exchanged = isPlainObject(v.exchanged)
 				? Object.fromEntries(Object.entries(v.exchanged).filter(([, n]) => Number.isSafeInteger(n) && n >= 1))
 				: {};
+			const stages = isPlainObject(v.stages)
+				? Object.fromEntries(Object.entries(v.stages)
+					.filter(([sid, s]) => /^[1-9]\d*$/.test(sid) && isPlainObject(s))
+					.map(([sid, s]) => [sid, {
+						point: Number.isSafeInteger(s.point) && s.point >= 0 ? s.point : 0,
+						target: Number.isSafeInteger(s.target) && s.target > 0 ? s.target : null,
+					}]))
+				: {};
 			out[id] = {
 				point: Number.isSafeInteger(v.point) && v.point >= 0 ? v.point : 0,
 				target: Number.isSafeInteger(v.target) && v.target > 0 ? v.target : null,
 				applied,
 				...(Object.keys(exchanged).length ? { exchanged } : {}),
+				...(Object.keys(stages).length ? { stages } : {}),
 			};
 		}
 		return out;
@@ -656,6 +941,32 @@ const EventCalc = (() => {
 	function exchangedCount(progress, reward) {
 		const n = progress && isPlainObject(progress.exchanged) ? progress.exchanged[reward.key] : 0;
 		return Number.isSafeInteger(n) && n > 0 ? Math.min(n, reward.limit) : 0;
+	}
+
+	/**
+	 * アイテム交換期限を過ぎたイベントの進捗を取り除く（localStorage に過去イベントの進捗が溜まり続けないように）。
+	 *   progress: sanitizeEventProgress で整理済みの進捗（このオブジェクト自体は変更しない）
+	 *   events  : validateEvents で正規化したイベント（endExchangeMs を使う）
+	 *   nowMs   : 現在時刻（ミリ秒）
+	 * 取り除く対象は「events にあり、endExchangeMs が null でなく、交換期限を過ぎた」イベントの進捗だけ。
+	 *   end_exchange は「12:59 まで」のように分までの締切なので、その1分間の終わりまでは有効とする。
+	 *   つまり nowMs < endExchangeMs + 60秒 なら残し、nowMs >= endExchangeMs + 60秒 で取り除く（exchangeEndMs と同じ扱い）。
+	 * events にないイベント（event.json から消えた・誤りで表示していない）や end_exchange のないイベントの進捗は残す。
+	 * 戻り値: { progress: 取り除いた後の新しいオブジェクト, removed: 取り除いたイベントIDの配列 }
+	 */
+	function pruneEventProgress(progress, events, nowMs) {
+		const expired = new Set();
+		for (const ev of Array.isArray(events) ? events : []) {
+			const limit = exchangeEndMs(ev);
+			if (limit !== null && nowMs >= limit) expired.add(ev.id);
+		}
+		const out = {};
+		const removed = [];
+		for (const [id, v] of Object.entries(isPlainObject(progress) ? progress : {})) {
+			if (expired.has(id)) removed.push(id);
+			else out[id] = v;
+		}
+		return { progress: out, removed };
 	}
 
 	// ---------------------------------------------------------------
@@ -681,15 +992,21 @@ const EventCalc = (() => {
 		buildSwordNameMap,
 		parseJstDateTime,
 		eventEndMs,
+		exchangeEndMs,
+		formatJstDateTimeWithWeekday,
 		eventStatus,
 		splitDuration,
 		calculatePaceRate,
 		validateEvents,
 		pickInitialEvent,
 		defaultEventTarget,
+		repeatProgress,
+		isRepeatLine,
+		pickInitialStage,
 		diffEventRewards,
 		sanitizeEventProgress,
 		exchangedCount,
+		pruneEventProgress,
 		applyInventoryDelta,
 	};
 })();
@@ -810,7 +1127,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = EventCalc;
 			const eventPartialError = ref(false);   // 誤りのため表示していないイベントがある
 			const eventProgress = reactive(loadEventProgress());  // イベントID → { point, target, applied }
 			const selectedEventId = ref(null);
-			const eventPointText = ref('');         // 現在のポイントの入力欄の文字列
+			const selectedStageId = ref(null);      // 大掃除で選択中のステージID（保存しない。イベントを選ぶたびに選び直す）
+			const eventPointText = ref('');         // 現在のポイントの入力欄の文字列（大掃除は選択中のステージのポイント）
 
 			// メニュー（画面の右端から引き出すパネル。中身は共通メニュー components/layout/menu.vue）
 			const menuOpen = ref(false);
@@ -861,14 +1179,54 @@ if (typeof module !== 'undefined' && module.exports) module.exports = EventCalc;
 			}
 			const committedPointOf = (id) => (hasValue(eventProgress, id) ? eventProgress[id].point : 0);
 
-			const selectedEvent = computed(() => events.value.find((ev) => ev.id === selectedEventId.value) || null);
+			/** 大掃除のステージの進捗（まだなければ初期値を作る）。eventProgress[イベントID].stages[ステージID] = { point, target } */
+			function ensureStageProgress(evId, stageId) {
+				const p = ensureEventProgress(evId);
+				if (!p.stages) p.stages = {};
+				if (!hasValue(p.stages, stageId)) p.stages[stageId] = { point: 0, target: null };
+				return p.stages[stageId];
+			}
+			/** 大掃除のステージの保存済みの進捗（なければ null） */
+			const stageProgressOf = (evId, stageId) => {
+				const p = hasValue(eventProgress, evId) ? eventProgress[evId] : null;
+				return p && p.stages && hasValue(p.stages, stageId) ? p.stages[stageId] : null;
+			};
+			const committedStagePointOf = (evId, stageId) => {
+				const sp = stageProgressOf(evId, stageId);
+				return sp ? sp.point : 0;
+			};
 
-			/** 入力欄に、選択中のイベントの保存済みのポイントを表示する */
+			const selectedEvent = computed(() => events.value.find((ev) => ev.id === selectedEventId.value) || null);
+			/** 大掃除で選択中のステージ（大掃除以外・ステージがないときは null） */
+			const selectedStage = computed(() => {
+				const ev = selectedEvent.value;
+				if (!ev || !ev.isCleanup) return null;
+				return ev.stages.find((st) => st.stageId === selectedStageId.value) || null;
+			});
+
+			/** 選択中のイベントの保存済みのポイント（大掃除は選択中のステージのポイント） */
+			function committedPointOfSelection() {
+				const ev = selectedEvent.value;
+				if (!ev) return 0;
+				if (ev.isCleanup) return selectedStage.value ? committedStagePointOf(ev.id, selectedStage.value.stageId) : 0;
+				return committedPointOf(ev.id);
+			}
+
+			/** 入力欄に、選択中のイベント（大掃除は選択中のステージ）の保存済みのポイントを表示する */
 			function syncEventPointText() {
 				const ev = selectedEvent.value;
-				eventPointText.value = ev ? String(committedPointOf(ev.id)) : '';
+				eventPointText.value = ev ? String(committedPointOfSelection()) : '';
 			}
-			watch(selectedEventId, syncEventPointText);
+			// イベントを選んだら、大掃除は進行中のステージ（通常報酬をまだ全部獲得していない最初のステージ）を選び直す
+			watch(selectedEventId, () => {
+				const ev = selectedEvent.value;
+				selectedStageId.value = ev && ev.isCleanup
+					? EventCalc.pickInitialStage(ev.stages, (sid) => committedStagePointOf(ev.id, sid))
+					: null;
+				syncEventPointText();
+			});
+			// ステージを切り替えたら、入力欄をそのステージの保存済みのポイントにする
+			watch(selectedStageId, syncEventPointText);
 
 			// イベントselectの項目（終了・開催前のイベントは名前の後ろに表示）
 			const eventSelectItems = computed(() => events.value.map((ev) => {
@@ -904,8 +1262,57 @@ if (typeof module !== 'undefined' && module.exports) module.exports = EventCalc;
 				const ev = selectedEvent.value;
 				if (!ev) return 0;
 				const text = String(eventPointText.value ?? '').trim();
-				return isNonNegativeIntegerText(text) ? Number(text) : committedPointOf(ev.id);
+				return isNonNegativeIntegerText(text) ? Number(text) : committedPointOfSelection();
 			});
+
+			/**
+			 * 大掃除の表示内容（選択中のステージのタブ・目標・統計・報酬一覧・周回報酬）。
+			 *   目標: 報酬の行で選んだもの（ステージごとに保存）。周回報酬を選んでいたら、常に次の周回報酬の獲得ライン。
+			 *         選んでいない・該当がないときは、まだ届いていない最初の通常報酬。通常報酬を全部獲得済みなら次の周回報酬
+			 */
+			function cleanupViewOf(ev, point) {
+				const stageTabs = ev.stages.map((st) => ({ value: st.stageId, title: String(st.stageId) }));
+				const st = selectedStage.value;
+				if (!st) return { stage: null, stageTabs, target: null, rest: 0, reachedCount: 0, rewards: [], repeat: null };
+				const sp = stageProgressOf(ev.id, st.stageId);
+				const saved = sp ? sp.target : null;
+				const rp = EventCalc.repeatProgress(st, point);
+				let target;
+				if (saved !== null && st.rewards.some((r) => r.point === saved)) target = saved;
+				else if (rp && saved !== null && EventCalc.isRepeatLine(st, saved)) target = rp.nextPoint;
+				else if (rp && st.rewards.every((r) => point >= r.point)) target = rp.nextPoint;
+				else target = EventCalc.defaultEventTarget(st.rewards, point);
+				const rewards = st.rewards.map((r) => {
+					const reached = point >= r.point;
+					return {
+						...r,
+						...rewardLabels(r),
+						reached,
+						isTarget: r.point === target,
+						percent: Math.min(100, Math.floor(point / r.point * 100)),
+					};
+				});
+				return {
+					stage: st,
+					stageTabs,
+					target,
+					rest: target === null ? 0 : Math.max(0, target - point),
+					reachedCount: rewards.filter((r) => r.reached).length,
+					// 表示の順番: 未獲得を上に、獲得済を下に（大討伐と同じ）
+					rewards: [
+						...rewards.filter((r) => !r.reached),
+						...rewards.filter((r) => r.reached),
+					],
+					// 周回報酬（なければ null）。maxPoint から interval ごとに獲得。count: 獲得回数 / nextPoint: 次の獲得ライン / percent: 次までの進み具合
+					repeat: rp && {
+						...st.repeatReward,
+						...rewardLabels(st.repeatReward),
+						...rp,
+						maxPoint: st.maxPoint,
+						isTarget: target === rp.nextPoint,
+					},
+				};
+			}
 
 			/** 選択中のイベントの表示内容（期間・残り時間・統計・報酬一覧） */
 			const eventView = computed(() => {
@@ -915,6 +1322,23 @@ if (typeof module !== 'undefined' && module.exports) module.exports = EventCalc;
 				const status = EventCalc.eventStatus(ev, now.value);
 				const endMs = EventCalc.eventEndMs(ev);
 				const p = eventProgress[ev.id];
+				let remainingText = '終了';
+				if (status === 'running') remainingText = `残り ${formatRemaining(endMs - now.value)}`;
+				else if (status === 'before') remainingText = `開催前（開始まで ${formatRemaining(ev.startMs - now.value)}）`;
+				// アイテム交換期限の表示（「2027/01/06(水) 12:59 まで」。end_exchange のないイベントは null で表示しない）
+				const deadline = ev.endExchange ? EventCalc.formatJstDateTimeWithWeekday(ev.endExchange) : null;
+				const exchangeDeadline = deadline ? `${deadline} まで` : null;
+				// 大掃除はステージごとの表示にする（ノルマ達成率・交換所は使わない）
+				if (ev.isCleanup) {
+					return {
+						event: ev,
+						status,
+						period: `${formatEventDate(ev.start)} 〜 ${formatEventDate(ev.end)}`,
+						remainingText,
+						exchangeDeadline,
+						...cleanupViewOf(ev, point),
+					};
+				}
 				// 目標: 報酬の行で選んだもの。選んでいない・該当する報酬がないときは、まだ届いていない最初の報酬
 				const target = p && p.target !== null && ev.rewards.some((r) => r.point === p.target)
 					? p.target : EventCalc.defaultEventTarget(ev.rewards, point);
@@ -953,14 +1377,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = EventCalc;
 				const exchangedPoint = exchangeCells.reduce((sum, c) => sum + c.count * c.point, 0);
 				// scenarioRest: 残りを全部交換するのに必要なポイント（交換済みの分は除く）
 				const scenarioRest = exchangeCells.reduce((sum, c) => sum + c.remaining * c.point, 0);
-				let remainingText = '終了';
-				if (status === 'running') remainingText = `残り ${formatRemaining(endMs - now.value)}`;
-				else if (status === 'before') remainingText = `開催前（開始まで ${formatRemaining(ev.startMs - now.value)}）`;
 				return {
 					event: ev,
 					status,
 					period: `${formatEventDate(ev.start)} 〜 ${formatEventDate(ev.end)}`,
 					remainingText,
+					exchangeDeadline,
 					target,
 					rest,
 					// ノルマ達成率（開催前は出さない。終了後は経過割合1＝目安が目標になる。目安が0なら null）
@@ -983,12 +1405,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = EventCalc;
 			 * 加算済みかどうかはイベントごとに記録し、同じ報酬を二重に加算しない。
 			 * 所持数は calc.html と共通の保存データ（toupuzCalc.itemInventory）を直接書き換える。
 			 * AUTO_APPLY_REWARDS が false の間は、所持数・加算済みの記録・通知には触れず、ポイントの保存だけをする。
+			 * 大掃除は選択中のステージのポイントとして保存する（所持数への加算・戻しはしない）。
 			 */
 			function setEventPoint(ev, point) {
+				const stage = ev.isCleanup ? selectedStage.value : null;
+				if (ev.isCleanup && !stage) return;
 				const p = ensureEventProgress(ev.id);
 				// 自動の加算・戻しを停止中は、加算・戻しする報酬なしとして扱う（所持数・applied・通知はそのまま）
 				// シナリオの報酬はポイント到達でもらうものではないので、常に加算・戻しをしない
-				const { apply, revert } = AUTO_APPLY_REWARDS && !ev.isScenario
+				// 大掃除もステージごとの報酬・周回報酬があり加算済みの記録と合わないので、加算・戻しの対象外にする
+				const { apply, revert } = AUTO_APPLY_REWARDS && !ev.isScenario && !ev.isCleanup
 					? EventCalc.diffEventRewards(ev.rewards, point, p.applied, isApplicableReward)
 					: { apply: [], revert: [] };
 				if (apply.length || revert.length) {
@@ -1017,7 +1443,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = EventCalc;
 					if (removed.size) lines.push(`${list(removed, '')} を所持数から戻しました`);
 					showSnack(lines.join('\n'), 'success');
 				}
-				p.point = point;
+				if (stage) ensureStageProgress(ev.id, stage.stageId).point = point;
+				else p.point = point;
 				eventPointText.value = String(point);
 				if (!saveEventProgress(eventProgress)) {
 					showSnack('イベントの進捗をブラウザに保存できませんでした。プライベートモードやストレージの設定を確認してください。');
@@ -1037,7 +1464,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = EventCalc;
 					syncEventPointText();
 					return;
 				}
-				if (Number(text) !== committedPointOf(ev.id)) setEventPoint(ev, Number(text));
+				if (Number(text) !== committedPointOfSelection()) setEventPoint(ev, Number(text));
 			}
 
 			/** +1 / +5 / +10 / −1 ボタン（入力中の値を基準にする） */
@@ -1047,11 +1474,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = EventCalc;
 				setEventPoint(ev, Math.max(0, livePoint.value + delta));
 			}
 
-			/** 報酬の行を押したら、その報酬を目標にする */
+			/** 報酬の行を押したら、その報酬を目標にする（大掃除は選択中のステージの目標。周回報酬の行は次の獲得ラインを渡す） */
 			function onSelectEventTarget(r) {
 				const ev = selectedEvent.value;
 				if (!ev) return;
-				ensureEventProgress(ev.id).target = r.point;
+				if (ev.isCleanup) {
+					if (!selectedStage.value) return;
+					ensureStageProgress(ev.id, selectedStage.value.stageId).target = r.point;
+				} else {
+					ensureEventProgress(ev.id).target = r.point;
+				}
 				if (!saveEventProgress(eventProgress)) {
 					showSnack('イベントの進捗をブラウザに保存できませんでした。プライベートモードやストレージの設定を確認してください。');
 				}
@@ -1136,6 +1568,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = EventCalc;
 				const check = EventCalc.validateEvents(res.data, ready.value ? nameMap.value : null, swordNameMap.value);
 				check.errors.forEach((msg) => console.warn('[イベントデータエラー]', msg));
 				check.warnings.forEach((msg) => console.warn('[イベントデータの注意]', msg));
+				// アイテム交換期限を過ぎたイベントの進捗を削除する（過去イベントの進捗を溜め込まないように）。
+				// 対象は check.events（正しく読み込めたイベント）だけなので、読み込めない・誤りで表示しないイベントの進捗は消さない
+				const pruned = EventCalc.pruneEventProgress({ ...eventProgress }, check.events, Date.now());
+				if (pruned.removed.length) {
+					for (const id of pruned.removed) delete eventProgress[id];
+					saveEventProgress(eventProgress);
+					console.info('[イベントの進捗] 交換期限を過ぎたイベントの進捗を削除しました:', pruned.removed.join(', '));
+				}
 				events.value = [...check.events].sort((a, b) => b.startMs - a.startMs);
 				eventLoadFailed.value = check.errors.length > 0 && check.events.length === 0;
 				eventPartialError.value = check.errors.length > 0 && check.events.length > 0;
@@ -1163,7 +1603,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = EventCalc;
 				ready, itemLoadFailed, menuOpen, snackbar, fmt, qtyRule,
 				autoApplyRewards: AUTO_APPLY_REWARDS,
 				events, eventLoading, eventLoadFailed, eventPartialError, eventSelectItems,
-				selectedEventId, selectedEvent, eventPointText, eventView,
+				selectedEventId, selectedEvent, selectedStageId, eventPointText, eventView,
 				onEventPointCommit, onEventPointStep, onSelectEventTarget, onExchangeStep,
 				inventoryState, inventorySearch, inventoryRows, onInventoryInput,
 			};
