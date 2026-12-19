@@ -4086,14 +4086,85 @@
 			}
 			,{
 				"stage_id":7
-				,"stage_name":"(調査中)"
+				,"stage_name":"大掃除5日目：刺客あらわる"
 				,"reward":[
 					{
-						"point": 1,
+						"point": 140,
+						"item_id": "item024",
+						"sword_id": "",
+						"text": "",
+						"value": 1
+					}
+					,{
+						"point": 290,
 						"item_id": "",
 						"sword_id": "",
-						"text": "(調査中)",
+						"text": "大掃除5日目の思い出1",
 						"value": 1
+					}
+					,{
+						"point": 470,
+						"item_id": "item101",
+						"sword_id": "",
+						"text": "",
+						"value": 800
+					}
+					,{
+						"point": 670,
+						"item_id": "item036",
+						"sword_id": "",
+						"text": "",
+						"value": 3
+					}
+					,{
+						"point": 890,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)交換札-7",
+						"value": 1
+					}
+					,{
+						"point": 1120,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)の強化片",
+						"value": 50
+					}
+					,{
+						"point": 1380,
+						"item_id": "item901",
+						"sword_id": "",
+						"text": "",
+						"value": 1
+					}
+					,{
+						"point": 1660,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)の強化片",
+						"value": 50
+					}
+					,{
+						"point": 1960,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)の強化片",
+						"value": 50
+					}
+					,{
+						"point": 2280,
+						"item_id": "",
+						"sword_id": "",
+						"text": "大掃除5日目の思い出2",
+						"value": 1
+					}
+					,{
+						"point": 730,
+						"item_id": "",
+						"sword_id": "",
+						"text": "絵馬Pt",
+						"value": 14,
+						"repeat": true
 					}
 				]
 			}
