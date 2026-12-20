@@ -1,0 +1,4319 @@
+[
+	{
+		"id":"ev000001"
+		,"name":"BIGト餓鬼討伐大作戦！"
+		,"type":"大討伐"
+		,"start":"2026-10-14 16:00"
+		,"end":"2026-11-04 12:59"
+		,"end_exchange":"2026-12-16 12:59"
+		,"point_name":"討伐数"
+		,"point_unit":"体"
+		,"reward":[
+			{
+				"point":250
+				,"item_id":"item101"
+				,"sword_id":""
+				,"text":""
+				,"value":1000
+			}
+			,{
+				"point":500
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":50
+			}
+			,{
+				"point":1000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"[絵馬]一寸の大冒険"
+				,"value":1
+			}
+			,{
+				"point":1500
+				,"item_id":"item001"
+				,"sword_id":""
+				,"text":""
+				,"value":3
+			}
+			,{
+				"point":2300
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":100
+			}
+			,{
+				"point":3100
+				,"item_id":"crft004"
+				,"sword_id":""
+				,"text":""
+				,"value":2
+			}
+			,{
+				"point":3900
+				,"item_id":"crft005"
+				,"sword_id":""
+				,"text":""
+				,"value":2
+			}
+			,{
+				"point":4700
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":50
+			}
+			,{
+				"point":5500
+				,"item_id":"crft004"
+				,"sword_id":""
+				,"text":""
+				,"value":2
+			}
+			,{
+				"point":6300
+				,"item_id":"item108"
+				,"sword_id":""
+				,"text":""
+				,"value":2
+			}
+			,{
+				"point":7100
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":100
+			}
+			,{
+				"point":8600
+				,"item_id":"item001"
+				,"sword_id":""
+				,"text":""
+				,"value":3
+			}
+			,{
+				"point":10100
+				,"item_id":"item101"
+				,"sword_id":""
+				,"text":""
+				,"value":2500
+			}
+			,{
+				"point":11600
+				,"item_id":"crft005"
+				,"sword_id":""
+				,"text":""
+				,"value":4
+			}
+			,{
+				"point":13100
+				,"item_id":"item024"
+				,"sword_id":""
+				,"text":""
+				,"value":2
+			}
+			,{
+				"point":14600
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":50
+			}
+			,{
+				"point":16600
+				,"item_id":"item101"
+				,"sword_id":""
+				,"text":""
+				,"value":1500
+			}
+			,{
+				"point":18600
+				,"item_id":""
+				,"sword_id":""
+				,"text":"[絵馬]一寸の大冒険"
+				,"value":1
+			}
+			,{
+				"point":20600
+				,"item_id":"item017"
+				,"sword_id":""
+				,"text":""
+				,"value":2
+			}
+			,{
+				"point":22600
+				,"item_id":"item012"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+			}
+			,{
+				"point":24600
+				,"item_id":"item102"
+				,"sword_id":""
+				,"text":""
+				,"value":3
+			}
+			,{
+				"point":27600
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":30600
+				,"item_id":"item001"
+				,"sword_id":""
+				,"text":""
+				,"value":3
+			}
+			,{
+				"point":33600
+				,"item_id":"item017"
+				,"sword_id":""
+				,"text":""
+				,"value":3
+			}
+			,{
+				"point":36600
+				,"item_id":"item102"
+				,"sword_id":""
+				,"text":""
+				,"value":3
+			}
+			,{
+				"point":39600
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":100
+			}
+			,{
+				"point":42600
+				,"item_id":""
+				,"sword_id":""
+				,"text":"[絵馬]一寸の大冒険"
+				,"value":1
+			}
+			,{
+				"point":45600
+				,"item_id":"item101"
+				,"sword_id":""
+				,"text":""
+				,"value":2500
+			}
+			,{
+				"point":48600
+				,"item_id":"item108"
+				,"sword_id":""
+				,"text":""
+				,"value":3
+			}
+			,{
+				"point":50000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":100
+			}
+			,{
+				"point":53000
+				,"item_id":"crft005"
+				,"sword_id":""
+				,"text":""
+				,"value":2
+			}
+			,{
+				"point":56000
+				,"item_id":"item101"
+				,"sword_id":""
+				,"text":""
+				,"value":3000
+			}
+			,{
+				"point":59000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":200
+			}
+			,{
+				"point":62800
+				,"item_id":"item033"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+			}
+			,{
+				"point":66600
+				,"item_id":"crft004"
+				,"sword_id":""
+				,"text":""
+				,"value":6
+			}
+			,{
+				"point":70000
+				,"item_id":""
+				,"sword_id":"sw093_e_20261014"
+				,"text":""
+				,"value":1
+			}
+			,{
+				"point":75000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"陸奥守吉行(勇気百寸)の強化片"
+				,"value":50
+			}
+			,{
+				"point":80000
+				,"item_id":"crft005"
+				,"sword_id":""
+				,"text":""
+				,"value":4
+			}
+			,{
+				"point":85000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"[絵馬]一寸の大冒険"
+				,"value":1
+			}
+			,{
+				"point":90000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":100
+			}
+			,{
+				"point":95000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"陸奥守吉行(勇気百寸)の強化片"
+				,"value":100
+			}
+			,{
+				"point":100000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"絵馬Pt"
+				,"value":100
+			}
+			,{
+				"point":105000
+				,"item_id":"item017"
+				,"sword_id":""
+				,"text":""
+				,"value":5
+			}
+			,{
+				"point":110000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"陸奥守吉行(勇気百寸)の強化片"
+				,"value":150
+			}
+			,{
+				"point":115000
+				,"item_id":"item101"
+				,"sword_id":""
+				,"text":""
+				,"value":5000
+			}
+			,{
+				"point":120000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":100
+			}
+			,{
+				"point":125000
+				,"item_id":"item902"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+			}
+			,{
+				"point":130000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"陸奥守吉行(勇気百寸)の強化片"
+				,"value":150
+			}
+			,{
+				"point":135000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"[絵馬]一寸の大冒険"
+				,"value":1
+			}
+			,{
+				"point":140000
+				,"item_id":"item012"
+				,"sword_id":""
+				,"text":""
+				,"value":2
+			}
+			,{
+				"point":150000
+				,"item_id":"item101"
+				,"sword_id":""
+				,"text":""
+				,"value":5000
+			}
+			,{
+				"point":160000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"陸奥守吉行(勇気百寸)の強化片"
+				,"value":150
+			}
+			,{
+				"point":170000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":200
+			}
+			,{
+				"point":180000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"絵馬Pt"
+				,"value":200
+			}
+			,{
+				"point":190000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"陸奥守吉行(勇気百寸)の強化片"
+				,"value":150
+			}
+			,{
+				"point":200000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"[絵馬]一寸の大冒険"
+				,"value":1
+			}
+			,{
+				"point":210000
+				,"item_id":"item033"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+			}
+			,{
+				"point":220000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":100
+			}
+			,{
+				"point":230000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"陸奥守吉行(勇気百寸)の強化片"
+				,"value":150
+			}
+			,{
+				"point":240000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"絵馬Pt"
+				,"value":250
+			}
+			,{
+				"point":250000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":260000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"陸奥守吉行(勇気百寸)の強化片"
+				,"value":150
+			}
+			,{
+				"point":270000
+				,"item_id":"item902"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+			}
+			,{
+				"point":280000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":290000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"陸奥守吉行(勇気百寸)の強化片【完凸】"
+				,"value":300
+			}
+			,{
+				"point":300000
+				,"item_id":"item101"
+				,"sword_id":""
+				,"text":""
+				,"value":4000
+			}
+			,{
+				"point":310000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":320000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":330000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":340000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":350000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":360000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":370000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":380000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":390000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":400000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":410000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":420000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":430000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":440000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":450000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":460000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":470000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":480000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":490000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":500000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":510000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":520000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":530000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":540000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":550000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":560000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":570000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":580000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":590000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":600000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":610000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":620000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":630000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":640000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":650000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":660000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":670000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":680000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":690000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":700000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":710000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":720000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":730000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":740000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":750000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":760000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":770000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":780000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":790000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":800000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":810000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":820000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":830000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":840000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":850000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":860000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":870000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":880000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":890000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":900000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":910000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":920000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":930000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":940000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":950000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":960000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":970000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":980000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":990000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1000000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1010000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1020000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1030000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1040000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1050000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1060000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1070000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1080000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1090000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1100000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1110000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1120000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1130000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1140000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1150000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1160000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1170000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1180000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1190000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1200000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1210000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1220000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1230000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1240000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1250000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1260000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1270000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1280000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1290000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1300000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1310000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1320000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1330000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1340000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1350000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1360000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1370000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1380000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1390000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1400000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1410000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1420000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1430000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1440000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1450000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1460000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1470000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1480000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1490000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1500000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1510000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1520000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1530000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1540000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1550000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1560000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1570000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1580000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1590000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1600000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1610000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1620000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1630000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1640000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1650000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1660000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1670000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1680000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1690000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1700000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1710000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1720000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1730000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1740000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1750000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1760000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1770000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1780000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1790000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1800000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1810000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1820000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1830000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1840000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1850000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1860000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1870000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1880000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1890000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1900000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1910000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1920000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1930000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1940000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1950000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1960000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1970000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1980000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":1990000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":2000000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+		]
+	}
+	,{
+		"id":"ev000002"
+		,"name":"むかしばなし『地獄めぐり』"
+		,"type":"シナリオ"
+		,"start":"2026-11-04 18:00"
+		,"end":"2026-11-18 12:59"
+		,"end_exchange":"2026-12-16 12:59"
+		,"point_name":"交換所Pt"
+		,"point_unit":"Pt"
+		,"reward":[
+			{
+				"point":500
+				,"item_id":""
+				,"sword_id":""
+				,"text":"11月召喚チケット"
+				,"value":1
+				,"limit":5
+			}
+			,{
+				"point":8000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"11月10回召喚チケット"
+				,"value":1
+				,"limit":1
+			}
+			,{
+				"point":4000
+				,"item_id":"item101"
+				,"sword_id":""
+				,"text":""
+				,"value":10000
+				,"limit":3
+			}
+			,{
+				"point":10
+				,"item_id":"item101"
+				,"sword_id":""
+				,"text":""
+				,"value":10
+				,"limit":999
+			}
+			,{
+				"point":1000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"[絵馬]おみやげ人形焼き"
+				,"value":1
+				,"limit":5
+			}
+			,{
+				"point":100
+				,"item_id":"item105"
+				,"sword_id":""
+				,"text":""
+				,"value":3
+				,"limit":3
+			}
+			,{
+				"point":100
+				,"item_id":"item102"
+				,"sword_id":""
+				,"text":""
+				,"value":5
+				,"limit":5
+			}
+			,{
+				"point":500
+				,"item_id":"item103"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+				,"limit":3
+			}
+			,{
+				"point":2000
+				,"item_id":"item104"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+				,"limit":1
+			}
+			,{
+				"point":200
+				,"item_id":"item108"
+				,"sword_id":""
+				,"text":""
+				,"value":5
+				,"limit":5
+			}
+			,{
+				"point":300
+				,"item_id":""
+				,"sword_id":""
+				,"text":"絵馬Pt"
+				,"value":50
+				,"limit":5
+			}
+			,{
+				"point":1500
+				,"item_id":""
+				,"sword_id":""
+				,"text":"絵馬Pt"
+				,"value":300
+				,"limit":1
+			}
+			,{
+				"point":2000
+				,"item_id":"item901"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+				,"limit":1
+			}
+			,{
+				"point":2000
+				,"item_id":"item903"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+				,"limit":1
+			}
+			,{
+				"point":100
+				,"item_id":"item021"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+				,"limit":3
+			}
+			,{
+				"point":50
+				,"item_id":"item002"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+				,"limit":3
+			}
+			,{
+				"point":200
+				,"item_id":"item014"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+				,"limit":3
+			}
+			,{
+				"point":250
+				,"item_id":"crft007"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+				,"limit":3
+			}
+			,{
+				"point":50
+				,"item_id":"item018"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+				,"limit":3
+			}
+			,{
+				"point":50
+				,"item_id":"item016"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+				,"limit":3
+			}
+			,{
+				"point":150
+				,"item_id":"item022"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+				,"limit":3
+			}
+			,{
+				"point":50
+				,"item_id":"item020"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+				,"limit":3
+			}
+			,{
+				"point":150
+				,"item_id":"item004"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+				,"limit":3
+			}
+			,{
+				"point":100
+				,"item_id":"crft004"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+				,"limit":3
+			}
+			,{
+				"point":100
+				,"item_id":"crft005"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+				,"limit":3
+			}
+			,{
+				"point":350
+				,"item_id":"item012"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+				,"limit":2
+			}
+			,{
+				"point":565
+				,"item_id":"item033"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+				,"limit":3
+			}
+		]
+	}
+	,{
+		"id":"ev000003"
+		,"name":"BIGト餓鬼討伐大作戦！"
+		,"type":"大討伐"
+		,"start":"2026-11-18 18:00"
+		,"end":"2026-12-02 12:59"
+		,"end_exchange":"2026-12-16 12:59"
+		,"point_name":"討伐数"
+		,"point_unit":"体"
+		,"reward":[
+			{
+				"point":250
+				,"item_id":"item101"
+				,"sword_id":""
+				,"text":""
+				,"value":1000
+			}
+			,{
+				"point":500
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":50
+			}
+			,{
+				"point":1000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"[絵馬]乙姫の玉手箱"
+				,"value":1
+			}
+			,{
+				"point":1500
+				,"item_id":"item005"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+			}
+			,{
+				"point":2300
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":100
+			}
+			,{
+				"point":3100
+				,"item_id":"item034"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+			}
+			,{
+				"point":3900
+				,"item_id":"item006"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+			}
+			,{
+				"point":4700
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":50
+			}
+			,{
+				"point":5500
+				,"item_id":"item005"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+			}
+			,{
+				"point":6300
+				,"item_id":"item108"
+				,"sword_id":""
+				,"text":""
+				,"value":2
+			}
+			,{
+				"point":7100
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":100
+			}
+			,{
+				"point":8600
+				,"item_id":"item034"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+			}
+			,{
+				"point":10100
+				,"item_id":"item101"
+				,"sword_id":""
+				,"text":""
+				,"value":2500
+			}
+			,{
+				"point":11600
+				,"item_id":"item011"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+			}
+			,{
+				"point":13100
+				,"item_id":"item006"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+			}
+			,{
+				"point":14600
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":50
+			}
+			,{
+				"point":16600
+				,"item_id":"item101"
+				,"sword_id":""
+				,"text":""
+				,"value":1500
+			}
+			,{
+				"point":18600
+				,"item_id":""
+				,"sword_id":""
+				,"text":"[絵馬]乙姫の玉手箱"
+				,"value":1
+			}
+			,{
+				"point":20600
+				,"item_id":"item011"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+			}
+			,{
+				"point":22600
+				,"item_id":"item012"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+			}
+			,{
+				"point":24600
+				,"item_id":"item102"
+				,"sword_id":""
+				,"text":""
+				,"value":3
+			}
+			,{
+				"point":27600
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":30600
+				,"item_id":"item034"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+			}
+			,{
+				"point":33600
+				,"item_id":""
+				,"sword_id":""
+				,"text":""
+				,"value":3
+			}
+			,{
+				"point":36600
+				,"item_id":"item102"
+				,"sword_id":""
+				,"text":""
+				,"value":3
+			}
+			,{
+				"point":39600
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":100
+			}
+			,{
+				"point":42600
+				,"item_id":""
+				,"sword_id":""
+				,"text":"[絵馬]乙姫の玉手箱"
+				,"value":1
+			}
+			,{
+				"point":45600
+				,"item_id":"item101"
+				,"sword_id":""
+				,"text":""
+				,"value":2500
+			}
+			,{
+				"point":48600
+				,"item_id":"item108"
+				,"sword_id":""
+				,"text":""
+				,"value":3
+			}
+			,{
+				"point":50000
+				,"item_id":""
+				,"sword_id":"sw101_e_20261118"
+				,"text":""
+				,"value":1
+			}
+			,{
+				"point":53000
+				,"item_id":"item011"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+			}
+			,{
+				"point":56000
+				,"item_id":"item101"
+				,"sword_id":""
+				,"text":""
+				,"value":3000
+			}
+			,{
+				"point":59000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":200
+			}
+			,{
+				"point":62800
+				,"item_id":""
+				,"sword_id":""
+				,"text":"蜂須賀虎徹(竜宮の宴)の強化片"
+				,"value":50
+			}
+			,{
+				"point":66600
+				,"item_id":"item017"
+				,"sword_id":""
+				,"text":""
+				,"value":7
+			}
+			,{
+				"point":70000
+				,"item_id":"item033"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+			}
+			,{
+				"point":75000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"蜂須賀虎徹(竜宮の宴)の強化片"
+				,"value":100
+			}
+			,{
+				"point":80000
+				,"item_id":"item006"
+				,"sword_id":""
+				,"text":""
+				,"value":2
+			}
+			,{
+				"point":85000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"[絵馬]乙姫の玉手箱"
+				,"value":1
+			}
+			,{
+				"point":90000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":100
+			}
+			,{
+				"point":95000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":100
+			}
+			,{
+				"point":100000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"絵馬Pt"
+				,"value":100
+			}
+			,{
+				"point":105000
+				,"item_id":"item011"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+			}
+			,{
+				"point":110000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"蜂須賀虎徹(竜宮の宴)の強化片"
+				,"value":150
+			}
+			,{
+				"point":115000
+				,"item_id":"item101"
+				,"sword_id":""
+				,"text":""
+				,"value":5000
+			}
+			,{
+				"point":120000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":100
+			}
+			,{
+				"point":125000
+				,"item_id":"item902"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+			}
+			,{
+				"point":130000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"蜂須賀虎徹(竜宮の宴)の強化片"
+				,"value":150
+			}
+			,{
+				"point":135000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"[絵馬]乙姫の玉手箱"
+				,"value":1
+			}
+			,{
+				"point":140000
+				,"item_id":"item012"
+				,"sword_id":""
+				,"text":""
+				,"value":2
+			}
+			,{
+				"point":150000
+				,"item_id":"item101"
+				,"sword_id":""
+				,"text":""
+				,"value":5000
+			}
+			,{
+				"point":160000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"蜂須賀虎徹(竜宮の宴)の強化片"
+				,"value":150
+			}
+			,{
+				"point":170000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":200
+			}
+			,{
+				"point":180000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"絵馬Pt"
+				,"value":200
+			}
+			,{
+				"point":190000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"蜂須賀虎徹(竜宮の宴)の強化片"
+				,"value":150
+			}
+			,{
+				"point":200000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"[絵馬]乙姫の玉手箱"
+				,"value":1
+			}
+			,{
+				"point":210000
+				,"item_id":"item033"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+			}
+			,{
+				"point":220000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":100
+			}
+			,{
+				"point":230000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"蜂須賀虎徹(竜宮の宴)の強化片"
+				,"value":150
+			}
+			,{
+				"point":240000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"絵馬Pt"
+				,"value":250
+			}
+			,{
+				"point":250000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":260000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"蜂須賀虎徹(竜宮の宴)の強化片"
+				,"value":150
+			}
+			,{
+				"point":270000
+				,"item_id":"item902"
+				,"sword_id":""
+				,"text":""
+				,"value":1
+			}
+			,{
+				"point":280000
+				,"item_id":"item100"
+				,"sword_id":""
+				,"text":""
+				,"value":300
+			}
+			,{
+				"point":290000
+				,"item_id":""
+				,"sword_id":""
+				,"text":"蜂須賀虎徹(竜宮の宴)の強化片【完凸】"
+				,"value":300
+			}
+			,
+			{
+				"point": 300000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 40000
+			},
+			{
+				"point": 310000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 320000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 330000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 340000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 350000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 360000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 370000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 380000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 390000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 400000,
+				"item_id": "item100",
+				"sword_id": "",
+				"text": "",
+				"value": 300
+			},
+			{
+				"point": 410000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 420000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 430000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 440000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 450000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 460000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 470000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 480000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 490000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 500000,
+				"item_id": "item100",
+				"sword_id": "",
+				"text": "",
+				"value": 300
+			},
+			{
+				"point": 510000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 520000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 530000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 540000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 550000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 560000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 570000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 580000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 590000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 600000,
+				"item_id": "item100",
+				"sword_id": "",
+				"text": "",
+				"value": 300
+			},
+			{
+				"point": 610000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 620000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 630000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 640000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 650000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 660000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 670000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 680000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 690000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 700000,
+				"item_id": "item100",
+				"sword_id": "",
+				"text": "",
+				"value": 300
+			},
+			{
+				"point": 710000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 720000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 730000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 740000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 750000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 760000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 770000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 780000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 790000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 800000,
+				"item_id": "item100",
+				"sword_id": "",
+				"text": "",
+				"value": 300
+			},
+			{
+				"point": 810000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 820000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 830000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 840000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 850000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 860000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 870000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 880000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 890000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 900000,
+				"item_id": "item100",
+				"sword_id": "",
+				"text": "",
+				"value": 300
+			},
+			{
+				"point": 910000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 920000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 930000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 940000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 950000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 960000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 970000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 980000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 990000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1000000,
+				"item_id": "item100",
+				"sword_id": "",
+				"text": "",
+				"value": 300
+			},
+			{
+				"point": 1010000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1020000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1030000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1040000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1050000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1060000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1070000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1080000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1090000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1100000,
+				"item_id": "item100",
+				"sword_id": "",
+				"text": "",
+				"value": 300
+			},
+			{
+				"point": 1110000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1120000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1130000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1140000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1150000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1160000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1170000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1180000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1190000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1200000,
+				"item_id": "item100",
+				"sword_id": "",
+				"text": "",
+				"value": 300
+			},
+			{
+				"point": 1210000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1220000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1230000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1240000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1250000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1260000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1270000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1280000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1290000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1300000,
+				"item_id": "item100",
+				"sword_id": "",
+				"text": "",
+				"value": 300
+			},
+			{
+				"point": 1310000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1320000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1330000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1340000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1350000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1360000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1370000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1380000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1390000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1400000,
+				"item_id": "item100",
+				"sword_id": "",
+				"text": "",
+				"value": 300
+			},
+			{
+				"point": 1410000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1420000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1430000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1440000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1450000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1460000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1470000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1480000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1490000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1500000,
+				"item_id": "item100",
+				"sword_id": "",
+				"text": "",
+				"value": 300
+			},
+			{
+				"point": 1510000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1520000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1530000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1540000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1550000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1560000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1570000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1580000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1590000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1600000,
+				"item_id": "item100",
+				"sword_id": "",
+				"text": "",
+				"value": 300
+			},
+			{
+				"point": 1610000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1620000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1630000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1640000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1650000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1660000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1670000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1680000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1690000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1700000,
+				"item_id": "item100",
+				"sword_id": "",
+				"text": "",
+				"value": 300
+			},
+			{
+				"point": 1710000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1720000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1730000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1740000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1750000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1760000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1770000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1780000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1790000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1800000,
+				"item_id": "item100",
+				"sword_id": "",
+				"text": "",
+				"value": 300
+			},
+			{
+				"point": 1810000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1820000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1830000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1840000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1850000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1860000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1870000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1880000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1890000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1900000,
+				"item_id": "item100",
+				"sword_id": "",
+				"text": "",
+				"value": 300
+			},
+			{
+				"point": 1910000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1920000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1930000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1940000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1950000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1960000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1970000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1980000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 1990000,
+				"item_id": "item101",
+				"sword_id": "",
+				"text": "",
+				"value": 3000
+			},
+			{
+				"point": 2000000,
+				"item_id": "item100",
+				"sword_id": "",
+				"text": "",
+				"value": 300
+			}
+		]
+	}
+	,{
+		"id":"ev000004"
+		,"name":"絵巻船の大掃除"
+		,"type":"大掃除"
+		,"start":"2026-12-16 18:00"
+		,"end":"2026-12-30 12:59"
+		,"end_exchange":"2027-01-06 12:59"
+		,"point_name":"ステージポイント"
+		,"point_unit":"pt"
+		,"reward":[
+			{
+				"stage_id":1
+				,"stage_name":"大掃除初日：煤を払おう"
+				,"reward":[
+					{
+						"point": 80,
+						"item_id": "item013",
+						"sword_id": "",
+						"text": "",
+						"value": 5
+					}
+					,{
+						"point": 160,
+						"item_id": "",
+						"sword_id": "",
+						"text": "大掃除1日目の思い出1-1",
+						"value": 1
+					}
+					,{
+						"point": 260,
+						"item_id": "item001",
+						"sword_id": "",
+						"text": "",
+						"value": 5
+					}
+					,{
+						"point": 370,
+						"item_id": "item101",
+						"sword_id": "",
+						"text": "",
+						"value": 200
+					}
+					,{
+						"point": 480,
+						"item_id": "item002",
+						"sword_id": "",
+						"text": "",
+						"value": 5
+					}
+					,{
+						"point": 610,
+						"item_id": "item020",
+						"sword_id": "",
+						"text": "",
+						"value": 5
+					}
+					,{
+						"point": 750,
+						"item_id": "item101",
+						"sword_id": "",
+						"text": "",
+						"value": 500
+					}
+					,{
+						"point": 900,
+						"item_id": "",
+						"sword_id": "",
+						"text": "[絵馬]師走の大掃除",
+						"value": 1
+					}
+					,{
+						"point": 1050,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)交換札-1",
+						"value": 1
+					}
+					,{
+						"point": 1220,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)の強化片",
+						"value": 50
+					}
+					,{
+						"point": 1400,
+						"item_id": "",
+						"sword_id": "",
+						"text": "大掃除1日目の思い出1-2",
+						"value": 1
+					}
+					,{
+						"point": 730,
+						"item_id": "item101",
+						"sword_id": "",
+						"text": "",
+						"value": 1000,
+						"repeat": true
+					}
+				]
+			}
+			,{
+				"stage_id":2
+				,"stage_name":"大掃除初日：サビを落とそう"
+				,"reward":[
+					{
+						"point": 90,
+						"item_id": "item017",
+						"sword_id": "",
+						"text": "",
+						"value": 2
+					}
+					,{
+						"point": 200,
+						"item_id": "item101",
+						"sword_id": "",
+						"text": "",
+						"value": 200
+					}
+					,{
+						"point": 320,
+						"item_id": "",
+						"sword_id": "",
+						"text": "大掃除1日目の思い出2-1",
+						"value": 1
+					}
+					,{
+						"point": 450,
+						"item_id": "item025",
+						"sword_id": "",
+						"text": "",
+						"value": 2
+					}
+					,{
+						"point": 600,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)交換札-2",
+						"value": 1
+					}
+					,{
+						"point": 760,
+						"item_id": "item025",
+						"sword_id": "",
+						"text": "",
+						"value": 2
+					}
+					,{
+						"point": 930,
+						"item_id": "item027",
+						"sword_id": "",
+						"text": "",
+						"value": 2
+					}
+					,{
+						"point": 1120,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)の強化片",
+						"value": 50
+					}
+					,{
+						"point": 1320,
+						"item_id": "item017",
+						"sword_id": "",
+						"text": "",
+						"value": 2
+					}
+					,{
+						"point": 1540,
+						"item_id": "",
+						"sword_id": "",
+						"text": "大掃除1日目の思い出2-2",
+						"value": 1
+					}
+					,{
+						"point": 730,
+						"item_id": "item101",
+						"sword_id": "",
+						"text": "",
+						"value": 1200,
+						"repeat": true
+					}
+				]
+			}
+			,{
+				"stage_id":3
+				,"stage_name":"大掃除初日：大物もやろう"
+				,"reward":[
+					{
+						"point": 100,
+						"item_id": "",
+						"sword_id": "",
+						"text": "大掃除1日目の思い出3-1",
+						"value": 1
+					}
+					,{
+						"point": 220,
+						"item_id": "item004",
+						"sword_id": "",
+						"text": "",
+						"value": 3
+					}
+					,{
+						"point": 350,
+						"item_id": "item101",
+						"sword_id": "",
+						"text": "",
+						"value": 700
+					}
+					,{
+						"point": 490,
+						"item_id": "item004",
+						"sword_id": "",
+						"text": "",
+						"value": 3
+					}
+					,{
+						"point": 650,
+						"item_id": "",
+						"sword_id": "",
+						"text": "[絵馬]師走の大掃除",
+						"value": 1
+					}
+					,{
+						"point": 830,
+						"item_id": "item035",
+						"sword_id": "",
+						"text": "",
+						"value": 3
+					}
+					,{
+						"point": 1020,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)交換札-3",
+						"value": 1
+					}
+					,{
+						"point": 1220,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)の強化片",
+						"value": 50
+					}
+					,{
+						"point": 1440,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)の強化片",
+						"value": 50
+					}
+					,{
+						"point": 1680,
+						"item_id": "",
+						"sword_id": "",
+						"text": "大掃除1日目の思い出3-2",
+						"value": 1
+					}
+					,{
+						"point": 730,
+						"item_id": "",
+						"sword_id": "",
+						"text": "絵馬Pt",
+						"value": 10,
+						"repeat": true
+					}
+				]
+			}
+			,{
+				"stage_id":4
+				,"stage_name":"大掃除2日目：探し物はなんですか？"
+				,"reward":[
+					{
+						"point": 120,
+						"item_id": "item007",
+						"sword_id": "",
+						"text": "",
+						"value": 10
+					}
+					,{
+						"point": 260,
+						"item_id": "item101",
+						"sword_id": "",
+						"text": "",
+						"value": 600
+					}
+					,{
+						"point": 420,
+						"item_id": "",
+						"sword_id": "",
+						"text": "大掃除2日目の思い出1",
+						"value": 1
+					}
+					,{
+						"point": 610,
+						"item_id": "",
+						"sword_id": "",
+						"text": "[絵馬]師走の大掃除",
+						"value": 1
+					}
+					,{
+						"point": 810,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)交換札-4",
+						"value": 1
+					}
+					,{
+						"point": 1030,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)の強化片",
+						"value": 50
+					}
+					,{
+						"point": 1270,
+						"item_id": "item901",
+						"sword_id": "",
+						"text": "",
+						"value": 1
+					}
+					,{
+						"point": 1540,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)の強化片",
+						"value": 50
+					}
+					,{
+						"point": 1820,
+						"item_id": "",
+						"sword_id": "",
+						"text": "大掃除2日目の思い出2",
+						"value": 1
+					}
+					,{
+						"point": 730,
+						"item_id": "",
+						"sword_id": "",
+						"text": "絵馬Pt",
+						"value": 11,
+						"repeat": true
+					}
+				]
+			}
+			,{
+				"stage_id":5
+				,"stage_name":"大掃除3日目：ホコリをかけて！"
+				,"reward":[
+					{
+						"point": 120,
+						"item_id": "item021",
+						"sword_id": "",
+						"text": "",
+						"value": 5
+					}
+					,{
+						"point": 250,
+						"item_id": "item016",
+						"sword_id": "",
+						"text": "",
+						"value": 5
+					}
+					,{
+						"point": 410,
+						"item_id": "item003",
+						"sword_id": "",
+						"text": "",
+						"value": 5
+					}
+					,{
+						"point": 570,
+						"item_id": "item010",
+						"sword_id": "",
+						"text": "",
+						"value": 1
+					}
+					,{
+						"point": 760,
+						"item_id": "",
+						"sword_id": "",
+						"text": "大掃除3日目の思い出1",
+						"value": 1
+					}
+					,{
+						"point": 970,
+						"item_id": "",
+						"sword_id": "",
+						"text": "[絵馬]師走の大掃除",
+						"value": 1
+					}
+					,{
+						"point": 1190,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)交換札-5",
+						"value": 1
+					}
+					,{
+						"point": 1430,
+						"item_id": "item902",
+						"sword_id": "",
+						"text": "",
+						"value": 1
+					}
+					,{
+						"point": 1690,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)の強化片",
+						"value": 50
+					}
+					,{
+						"point": 1960,
+						"item_id": "",
+						"sword_id": "",
+						"text": "大掃除3日目の思い出2",
+						"value": 1
+					}
+					,{
+						"point": 730,
+						"item_id": "",
+						"sword_id": "",
+						"text": "絵馬Pt",
+						"value": 12,
+						"repeat": true
+					}
+				]
+			}
+			,{
+				"stage_id":6
+				,"stage_name":"大掃除4日目：垢もピカピカに"
+				,"reward":[
+					{
+						"point": 110,
+						"item_id": "item019",
+						"sword_id": "",
+						"text": "",
+						"value": 5
+					}
+					,{
+						"point": 220,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)交換札-6",
+						"value": 1
+					}
+					,{
+						"point": 360,
+						"item_id": "",
+						"sword_id": "",
+						"text": "大掃除4日目の思い出1",
+						"value": 1
+					}
+					,{
+						"point": 500,
+						"item_id": "item012",
+						"sword_id": "",
+						"text": "",
+						"value": 1
+					}
+					,{
+						"point": 660,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)の強化片",
+						"value": 50
+					}
+					,{
+						"point": 830,
+						"item_id": "item019",
+						"sword_id": "",
+						"text": "",
+						"value": 5
+					}
+					,{
+						"point": 1010,
+						"item_id": "item011",
+						"sword_id": "",
+						"text": "",
+						"value": 1
+					}
+					,{
+						"point": 1210,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)の強化片",
+						"value": 50
+					}
+					,{
+						"point": 1420,
+						"item_id": "item031",
+						"sword_id": "",
+						"text": "",
+						"value": 1
+					}
+					,{
+						"point": 1640,
+						"item_id": "item903",
+						"sword_id": "",
+						"text": "",
+						"value": 1
+					}
+					,{
+						"point": 1870,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)の強化片",
+						"value": 50
+					}
+					,{
+						"point": 2120,
+						"item_id": "",
+						"sword_id": "",
+						"text": "大掃除4日目の思い出2",
+						"value": 1
+					}
+					,{
+						"point": 730,
+						"item_id": "",
+						"sword_id": "",
+						"text": "絵馬Pt",
+						"value": 13,
+						"repeat": true
+					}
+				]
+			}
+			,{
+				"stage_id":7
+				,"stage_name":"大掃除5日目：刺客あらわる"
+				,"reward":[
+					{
+						"point": 140,
+						"item_id": "item024",
+						"sword_id": "",
+						"text": "",
+						"value": 1
+					}
+					,{
+						"point": 290,
+						"item_id": "",
+						"sword_id": "",
+						"text": "大掃除5日目の思い出1",
+						"value": 1
+					}
+					,{
+						"point": 470,
+						"item_id": "item101",
+						"sword_id": "",
+						"text": "",
+						"value": 800
+					}
+					,{
+						"point": 670,
+						"item_id": "item036",
+						"sword_id": "",
+						"text": "",
+						"value": 3
+					}
+					,{
+						"point": 890,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)交換札-7",
+						"value": 1
+					}
+					,{
+						"point": 1120,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)の強化片",
+						"value": 50
+					}
+					,{
+						"point": 1380,
+						"item_id": "item901",
+						"sword_id": "",
+						"text": "",
+						"value": 1
+					}
+					,{
+						"point": 1660,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)の強化片",
+						"value": 50
+					}
+					,{
+						"point": 1960,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)の強化片",
+						"value": 50
+					}
+					,{
+						"point": 2280,
+						"item_id": "",
+						"sword_id": "",
+						"text": "大掃除5日目の思い出2",
+						"value": 1
+					}
+					,{
+						"point": 730,
+						"item_id": "",
+						"sword_id": "",
+						"text": "絵馬Pt",
+						"value": 14,
+						"repeat": true
+					}
+				]
+			}
+			,{
+				"stage_id":8
+				,"stage_name":"大掃除6日目：プロもあらわる"
+				,"reward":[
+					{
+						"point": 90,
+						"item_id": "",
+						"sword_id": "",
+						"text": "大掃除6日目の思い出1",
+						"value": 1
+					}
+					,{
+						"point": 180,
+						"item_id": "item007",
+						"sword_id": "",
+						"text": "",
+						"value": 10
+					}
+					,{
+						"point": 290,
+						"item_id": "",
+						"sword_id": "",
+						"text": "[絵馬]師走の大掃除",
+						"value": 1
+					}
+					,{
+						"point": 400,
+						"item_id": "item003",
+						"sword_id": "",
+						"text": "",
+						"value": 10
+					}
+					,{
+						"point": 510,
+						"item_id": "item033",
+						"sword_id": "",
+						"text": "",
+						"value": 1
+					}
+					,{
+						"point": 640,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)交換札-8",
+						"value": 1
+					}
+					,{
+						"point": 770,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)の強化片",
+						"value": 50
+					}
+					,{
+						"point": 910,
+						"item_id": "item017",
+						"sword_id": "",
+						"text": "",
+						"value": 10
+					}
+					,{
+						"point": 1060,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)の強化片",
+						"value": 50
+					}
+					,{
+						"point": 1210,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)の強化片",
+						"value": 50
+					}
+					,{
+						"point": 1380,
+						"item_id": "item015",
+						"sword_id": "",
+						"text": "",
+						"value": 10
+					}
+					,{
+						"point": 1540,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)の強化片",
+						"value": 50
+					}
+					,{
+						"point": 1720,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)の強化片",
+						"value": 50
+					}
+					,{
+						"point": 1900,
+						"item_id": "item902",
+						"sword_id": "",
+						"text": "",
+						"value": 1
+					}
+					,{
+						"point": 2100,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)の強化片",
+						"value": 50
+					}
+					,{
+						"point": 2290,
+						"item_id": "",
+						"sword_id": "",
+						"text": "五虎退(ほうき係)の強化片",
+						"value": 50
+					}
+					,{
+						"point": 2500,
+						"item_id": "",
+						"sword_id": "",
+						"text": "大掃除6日目の思い出2",
+						"value": 1
+					}
+					,{
+						"point": 730,
+						"item_id": "",
+						"sword_id": "",
+						"text": "絵馬Pt",
+						"value": 15,
+						"repeat": true
+					}
+				]
+			}
+			,{
+				"stage_id":9
+				,"stage_name":"(調査中)"
+				,"reward":[
+					{
+						"point": 1,
+						"item_id": "",
+						"sword_id": "",
+						"text": "(調査中)",
+						"value": 1
+					}
+				]
+			}
+		]
+	}
+]
