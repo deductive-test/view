@@ -79,6 +79,7 @@
 	,{"id":"crft036","text":"電卓","yomi":"でんたく"}
 	,{"id":"crft037","text":"懐石料理","yomi":"かいせきりょうり"}
 	,{"id":"crft038","text":"最新式釣竿","yomi":"さいしんしきつりざお"}
+	,{"id":"crft039","text":"乳鉢","yomi":"にゅうばち"}
 
 	,{"id":"item901","text":"赤の絵具","no_drop":true,"yomi":"あかのえのぐ"}
 	,{"id":"item902","text":"青の絵具","no_drop":true,"yomi":"あおのえのぐ"}
