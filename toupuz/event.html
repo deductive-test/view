@@ -25,13 +25,13 @@
 	.event-steps .v-btn { min-width: 0; text-transform: none; letter-spacing: normal; }
 	/* 目標まで / ノルマ達成率 / 獲得済み */
 	.event-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-	/* シナリオはタイルが2枚 */
-	.event-stats--scenario { grid-template-columns: repeat(2, 1fr); }
-	/* シナリオの累計欄は読み取り専用なので外枠を出さない */
-	.scenario-total .v-field__outline__start,
-	.scenario-total .v-field__outline__end,
-	.scenario-total .v-field__outline__notch::before,
-	.scenario-total .v-field__outline__notch::after { border-color: transparent; }
+	/* パネルはタイルが2枚 */
+	.event-stats--panel { grid-template-columns: repeat(2, 1fr); }
+	/* パネルの累計欄は読み取り専用なので外枠を出さない */
+	.panel-total .v-field__outline__start,
+	.panel-total .v-field__outline__end,
+	.panel-total .v-field__outline__notch::before,
+	.panel-total .v-field__outline__notch::after { border-color: transparent; }
 	.stat-tile {
 		padding: 10px 8px;
 		border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
@@ -70,7 +70,7 @@
 	/* 1行目に使わなかった sword_id の名前・text（1行目の下に1行ずつ小さく出す） */
 	.reward-sub { display: block; font-size: .8rem; line-height: 1.4; color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity)); }
 	.reward-percent { flex: 0 0 auto; font-size: .85rem; color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity)); }
-	/* シナリオの交換所（スマホ幅でも1行に3マス） */
+	/* パネルの交換所（スマホ幅でも1行に3マス） */
 	.exchange-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 	.exchange-cell { display: flex; flex-direction: column; gap: 6px; padding: 8px 6px; border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity)); border-radius: 8px; text-align: center; }
 	.exchange-cell__body { flex: 1 1 auto; min-width: 0; }
@@ -149,16 +149,16 @@
 								<span class="num"><v-icon icon="mdi-swap-horizontal" size="small" class="mr-1"></v-icon>交換期限：{{ eventView.exchangeDeadline }}</span>
 							</div>
 
-							<!-- シナリオの累計ポイント（交換マスの入力から計算する読み取り専用の表示） -->
+							<!-- パネルの累計ポイント（交換マスの入力から計算する読み取り専用の表示） -->
 							<v-text-field
-								v-if="eventView.event.isScenario"
+								v-if="eventView.event.isPanel"
 								:model-value="fmt(eventView.exchangedPoint)"
 								:label="'累計' + eventView.event.pointName"
 								:suffix="eventView.event.pointUnit"
 								readonly
 								variant="outlined" density="comfortable"
 								hide-details
-								class="scenario-total mb-4"
+								class="panel-total mb-4"
 							></v-text-field>
 							<!-- 現在のポイント（確定したときに、届いた報酬を所持数に加算する。AUTO_APPLY_REWARDS が false の間は保存だけ）。大掃除のステージポイントは右列の報酬カードに置く -->
 							<v-text-field
@@ -175,8 +175,8 @@
 								@update:focused="(f) => { if (!f) onEventPointCommit(); }"
 								@keyup.enter="onEventPointCommit"
 							></v-text-field>
-							<!-- +1 / +5 / +10 / −1 ボタン（大討伐だけ。シナリオ・大掃除では出さない） -->
-							<div v-if="!eventView.event.isScenario && !eventView.event.isCleanup" class="event-steps mb-4">
+							<!-- +1 / +5 / +10 / −1 ボタン（大討伐だけ。パネル・大掃除では出さない） -->
+							<div v-if="!eventView.event.isPanel && !eventView.event.isCleanup" class="event-steps mb-4">
 								<v-btn v-for="d in [1, 5, 10]" :key="d" variant="tonal" color="primary" :disabled="!ready"
 									@click="onEventPointStep(d)">+{{ d }}</v-btn>
 								<v-btn variant="tonal" :disabled="!ready" @click="onEventPointStep(-1)">−1</v-btn>
@@ -202,8 +202,8 @@
 									</div>
 								</div>
 							</template>
-							<!-- 目標までの状況（シナリオでは出さない） -->
-							<div v-else-if="!eventView.event.isScenario" class="event-stats">
+							<!-- 目標までの状況（パネルでは出さない） -->
+							<div v-else-if="!eventView.event.isPanel" class="event-stats">
 								<div class="stat-tile">
 									<div class="stat-tile__label">目標まで</div>
 									<div class="stat-tile__value num">{{ fmt(eventView.rest) }}<span class="stat-tile__unit">{{ eventView.event.pointUnit }}</span></div>
@@ -229,11 +229,11 @@
 									<div class="stat-tile__value num">{{ eventView.reachedCount }}<span class="stat-tile__unit">/ {{ eventView.rewards.length }}</span></div>
 								</div>
 							</div>
-							<!-- シナリオ: 全部交換するまでに足りないポイントと、交換回数の進み具合 -->
-							<div v-else class="event-stats event-stats--scenario">
+							<!-- パネル: 全部交換するまでに足りないポイントと、交換回数の進み具合 -->
+							<div v-else class="event-stats event-stats--panel">
 								<div class="stat-tile">
 									<div class="stat-tile__label">全獲得まで</div>
-									<div class="stat-tile__value num">{{ fmt(eventView.scenarioRest) }}<span class="stat-tile__unit">{{ eventView.event.pointUnit }}</span></div>
+									<div class="stat-tile__value num">{{ fmt(eventView.panelRest) }}<span class="stat-tile__unit">{{ eventView.event.pointUnit }}</span></div>
 								</div>
 								<div class="stat-tile">
 									<div class="stat-tile__label">獲得済み</div>
@@ -248,9 +248,9 @@
 						v-model:search="inventorySearch" @input="onInventoryInput"></inventory-card>
 				</v-col>
 
-				<!-- ===== 右列：報酬一覧（シナリオは交換所） ===== -->
+				<!-- ===== 右列：報酬一覧（パネルは交換所） ===== -->
 				<v-col v-if="eventView" cols="12" md="7" lg="8">
-					<v-card v-if="eventView.event.isScenario" border flat>
+					<v-card v-if="eventView.event.isPanel" border flat>
 						<v-card-title class="section-title pt-4">交換所</v-card-title>
 						<v-card-text>
 							<div v-if="!eventView.exchangeCells.length" class="muted">報酬が登録されていません。</div>
@@ -532,15 +532,15 @@ const EventCalc = (() => {
 		};
 	}
 
-	/** シナリオのイベントの type（報酬をポイント到達でもらうのではなく、交換所で交換する） */
-	const SCENARIO_TYPE = 'シナリオ';
+	/** パネルのイベントの type（報酬をポイント到達でもらうのではなく、交換所で交換する） */
+	const PANEL_TYPE = 'パネル';
 	/** 大掃除のイベントの type（ステージごとに独立したポイントと報酬を持ち、各ステージに周回報酬がある） */
 	const CLEANUP_TYPE = '大掃除';
 
 	/**
 	 * イベントマスタ（event.json）の検証と正規化。
 	 * 各要素は { id, name, type, start, end, point_name, point_unit, reward: [{ point, item_id, sword_id, text, value, limit }] }。
-	 *   type        : 「シナリオ」なら交換所として表示する（それ以外は報酬の一覧）
+	 *   type        : 「パネル」なら交換所として表示する（それ以外は報酬の一覧）
 	 *   start / end : 「YYYY-MM-DD HH:mm」（日本時間）
 	 *   end_exchange: 任意。アイテム交換期限（イベント終了後もしばらく交換できる猶予の締切）。「YYYY-MM-DD HH:mm」（日本時間）。
 	 *                 書いてあれば形式と、end 以降であることを検証する。期限を過ぎたイベントの進捗は pruneEventProgress で整理する
@@ -551,7 +551,7 @@ const EventCalc = (() => {
 	 *     複数ある : item_id → sword_id → text の順で最初のものを1行目（個数付き）に、残りをその下の行に小さく表示する
 	 *     すべて空 : その報酬は表示も加算もしない（開発者向けにコンソールへ出すだけ）
 	 *   reward.value: 個数（1以上の整数）。item_id があるときは必須。sword_id / text だけのときは null または省略可（表示に個数を付けない）
-	 *   reward.limit: 交換できる回数の上限（1以上の整数）。type が「シナリオ」のときだけ必須で、それ以外では見ない
+	 *   reward.limit: 交換できる回数の上限（1以上の整数）。type が「パネル」のときだけ必須で、それ以外では見ない
 	 *   メンバが無い場合は、空文字（value は null）と同じに扱う
 	 * type が「大掃除」のときは、reward を「ステージ」の配列として読む:
 	 *   reward: [{ stage_id, stage_name, reward: [{ point, item_id, sword_id, text, value, repeat }] }]
@@ -563,12 +563,12 @@ const EventCalc = (() => {
 	 * 誤りのあるイベントは表示しない（他のイベントは使える）。素材計算には影響させない。
 	 * nameMap : アイテムID → 名前（null のときは item_id の存在確認をしない）
 	 * swordMap: 刀剣男士ID → 名前（null のときは sword_id の存在確認をしない）
-	 * 戻り値の events は [{ id, name, start, end, startMs, endMs, endExchange, endExchangeMs, pointName, pointUnit, isScenario, isCleanup, rewards, stages? }]（ファイルの記載順）
+	 * 戻り値の events は [{ id, name, start, end, startMs, endMs, endExchange, endExchangeMs, pointName, pointUnit, isPanel, isCleanup, rewards, stages? }]（ファイルの記載順）
 	 *   endExchange  : end_exchange の文字列（「YYYY-MM-DD HH:mm」）。書いていなければ null
 	 *   endExchangeMs: end_exchange を parseJstDateTime で変換したミリ秒（その分の始まり）。書いていなければ null
-	 *   isScenario: type が「シナリオ」なら true
+	 *   isPanel   : type が「パネル」なら true
 	 *   isCleanup : type が「大掃除」なら true（このとき rewards は空配列で、報酬は stages に入る）
-	 *   rewards: [{ key: 報酬のキー（進捗の記録に使う）, index: reward 内の位置, point, itemId, swordId, value, text }]（point の小さい順。シナリオは記載順で、limit も持つ）
+	 *   rewards: [{ key: 報酬のキー（進捗の記録に使う）, index: reward 内の位置, point, itemId, swordId, value, text }]（point の小さい順。パネルは記載順で、limit も持つ）
 	 *     itemId / swordId / text は未設定なら null。value は sword_id / text だけの報酬で個数がなければ null
 	 *   key は報酬の中身から作る（rewardKeyOf）。報酬を途中に挿入・並べ替えしても、加算済みの記録がずれない
 	 *   stages（大掃除のみ）: [{ stageId, stageName, rewards, repeatReward, maxPoint }]（stage_id の小さい順）
@@ -593,16 +593,16 @@ const EventCalc = (() => {
 		const isText = (v) => typeof v === 'string' && v.trim() !== '';
 
 		/**
-		 * 報酬1件の検証と正規化（大討伐・シナリオの reward と、大掃除の各ステージの reward で共通）。
+		 * 報酬1件の検証と正規化（大討伐・パネルの reward と、大掃除の各ステージの reward で共通）。
 		 * 誤りは errs に追加する。オブジェクトでない報酬は null、item_id・sword_id・text がすべて空の報酬は skipped に記録して null を返す。
 		 *   rw        : 報酬（event.json の要素）
 		 *   j         : 報酬の配列内の位置（index になる）
 		 *   rpos      : エラーメッセージに付ける位置の説明（「reward の 3 番目」など）
 		 *   errs      : そのイベントのエラーの配列
 		 *   skipLabel : 飛ばした報酬の記録に付けるイベントの説明
-		 *   isScenario: シナリオなら limit も検証して持たせる
+		 *   isPanel: パネルなら limit も検証して持たせる
 		 */
-		const parseReward = (rw, j, rpos, errs, skipLabel, isScenario) => {
+		const parseReward = (rw, j, rpos, errs, skipLabel, isPanel) => {
 			if (!isPlainObject(rw)) {
 				errs.push(`${rpos}: オブジェクトではありません。`);
 				return null;
@@ -637,7 +637,7 @@ const EventCalc = (() => {
 			}
 			// 刀剣男士マスタにない sword_id は、表示はする（名前はIDのまま）
 			if (swordId !== '' && swordMap && !swordMap.has(swordId)) unknownSwordIds.add(swordId);
-			if (isScenario && (!Number.isSafeInteger(rw.limit) || rw.limit <= 0)) errs.push(`${rpos}: limit が1以上の整数ではありません（${JSON.stringify(rw.limit)}）。`);
+			if (isPanel && (!Number.isSafeInteger(rw.limit) || rw.limit <= 0)) errs.push(`${rpos}: limit が1以上の整数ではありません（${JSON.stringify(rw.limit)}）。`);
 			return {
 				index: j,
 				point: rw.point,
@@ -645,7 +645,7 @@ const EventCalc = (() => {
 				swordId: swordId !== '' ? swordId : null,
 				value: hasCount ? rw.value : null,
 				text: text !== '' ? text : null,
-				...(isScenario ? { limit: rw.limit } : {}),
+				...(isPanel ? { limit: rw.limit } : {}),
 			};
 		};
 
@@ -735,7 +735,7 @@ const EventCalc = (() => {
 			if (!isText(ev.point_name)) errs.push('point_name が空でない文字列ではありません。');
 			// point_unit（「体」など）は任意
 			if (hasOwn(ev, 'point_unit') && typeof ev.point_unit !== 'string') errs.push('point_unit が文字列ではありません。');
-			const isScenario = ev.type === SCENARIO_TYPE;
+			const isPanel = ev.type === PANEL_TYPE;
 			const isCleanup = ev.type === CLEANUP_TYPE;
 			const skipLabel = isText(ev.name) ? ev.name : pos;
 			const rewards = [];
@@ -743,7 +743,7 @@ const EventCalc = (() => {
 			if (!Array.isArray(ev.reward)) errs.push('reward が配列ではありません。');
 			else if (isCleanup) stages = parseCleanupStages(ev.reward, errs, skipLabel);
 			else ev.reward.forEach((rw, j) => {
-				const r = parseReward(rw, j, `reward の ${j + 1} 番目`, errs, skipLabel, isScenario);
+				const r = parseReward(rw, j, `reward の ${j + 1} 番目`, errs, skipLabel, isPanel);
 				if (r) rewards.push(r);
 			});
 			if (errs.length) {
@@ -775,10 +775,10 @@ const EventCalc = (() => {
 				endExchangeMs,
 				pointName: ev.point_name,
 				pointUnit: hasOwn(ev, 'point_unit') ? ev.point_unit : '',
-				isScenario,
+				isPanel,
 				isCleanup,
-				// 必要ポイントの小さい順（同じポイントは記載順）。シナリオは記載順のまま。大掃除は空（報酬は stages）
-				rewards: isScenario ? rewards : [...rewards].sort((a, b) => a.point - b.point || a.index - b.index),
+				// 必要ポイントの小さい順（同じポイントは記載順）。パネルは記載順のまま。大掃除は空（報酬は stages）
+				rewards: isPanel ? rewards : [...rewards].sort((a, b) => a.point - b.point || a.index - b.index),
 				...(isCleanup ? { stages } : {}),
 			});
 		});
@@ -899,7 +899,7 @@ const EventCalc = (() => {
 	 *   例: { "ev000001": { "point": 260, "target": null, "applied": ["250:item101"] } }
 	 *   例: { "ev000002": { "point": 500, "target": null, "applied": [], "exchanged": { "10:item101": 2 } } }
 	 *   例: { "ev000004": { "point": 0, "target": null, "applied": [], "stages": { "1": { "point": 1900, "target": 2550 }, "2": { "point": 300, "target": null } } } }
-	 *   exchanged はシナリオの交換所で使う。1以上の安全な整数のものだけ残し、無い・空ならキー自体を付けない
+	 *   exchanged はパネルの交換所で使う。1以上の安全な整数のものだけ残し、無い・空ならキー自体を付けない
 	 *   stages は大掃除で使う（キーはステージID。point は0以上の安全な整数、target は1以上の安全な整数か null）。
 	 *     キーが1以上の整数の文字列でない・オブジェクトでないステージの要素は捨てる。point / target が不正なら 0 / null にする。無い・空ならキー自体を付けない
 	 * event.json にないイベントの進捗も消さずに残す。applied の文字列以外（開発中の古い index 形式など）は捨てる。
@@ -935,7 +935,7 @@ const EventCalc = (() => {
 	}
 
 	/**
-	 * シナリオの報酬の交換済み回数（記録がなければ0）。
+	 * パネルの報酬の交換済み回数（記録がなければ0）。
 	 * event.json の limit を後から減らしても残り回数が負にならないよう、上限で頭打ちにする。
 	 */
 	function exchangedCount(progress, reward) {
@@ -1358,8 +1358,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = EventCalc;
 					...rewards.filter((r) => !r.reached),
 					...rewards.filter((r) => r.reached),
 				];
-				// シナリオの交換所のマス（記載順のまま。個数は2以上のときだけ名前に付ける）
-				const exchangeCells = ev.isScenario ? ev.rewards.map((r) => {
+				// パネルの交換所のマス（記載順のまま。個数は2以上のときだけ名前に付ける）
+				const exchangeCells = ev.isPanel ? ev.rewards.map((r) => {
 					const count = EventCalc.exchangedCount(p, r);
 					return {
 						...r,
@@ -1368,15 +1368,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = EventCalc;
 						remaining: r.limit - count,
 					};
 				}) : [];
-				// シナリオのタイル用の集計（シナリオ以外は exchangeCells が空なので 0）
+				// パネルのタイル用の集計（パネル以外は exchangeCells が空なので 0）
 				// limitTotal: 交換できる回数の合計（5回交換のマスは5と数える。1回あたりの個数 value は使わない）
 				const limitTotal = exchangeCells.reduce((sum, c) => sum + c.limit, 0);
 				// exchangedTotal: 交換済みの回数の合計
 				const exchangedTotal = exchangeCells.reduce((sum, c) => sum + c.count, 0);
 				// exchangedPoint: 交換に使った累計ポイント（交換済み回数 × 交換Pt の合計）
 				const exchangedPoint = exchangeCells.reduce((sum, c) => sum + c.count * c.point, 0);
-				// scenarioRest: 残りを全部交換するのに必要なポイント（交換済みの分は除く）
-				const scenarioRest = exchangeCells.reduce((sum, c) => sum + c.remaining * c.point, 0);
+				// panelRest: 残りを全部交換するのに必要なポイント（交換済みの分は除く）
+				const panelRest = exchangeCells.reduce((sum, c) => sum + c.remaining * c.point, 0);
 				return {
 					event: ev,
 					status,
@@ -1394,7 +1394,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = EventCalc;
 					limitTotal,
 					exchangedTotal,
 					exchangedPoint,
-					scenarioRest,
+					panelRest,
 				};
 			});
 
@@ -1412,9 +1412,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = EventCalc;
 				if (ev.isCleanup && !stage) return;
 				const p = ensureEventProgress(ev.id);
 				// 自動の加算・戻しを停止中は、加算・戻しする報酬なしとして扱う（所持数・applied・通知はそのまま）
-				// シナリオの報酬はポイント到達でもらうものではないので、常に加算・戻しをしない
+				// パネルの報酬はポイント到達でもらうものではないので、常に加算・戻しをしない
 				// 大掃除もステージごとの報酬・周回報酬があり加算済みの記録と合わないので、加算・戻しの対象外にする
-				const { apply, revert } = AUTO_APPLY_REWARDS && !ev.isScenario && !ev.isCleanup
+				const { apply, revert } = AUTO_APPLY_REWARDS && !ev.isPanel && !ev.isCleanup
 					? EventCalc.diffEventRewards(ev.rewards, point, p.applied, isApplicableReward)
 					: { apply: [], revert: [] };
 				if (apply.length || revert.length) {
